@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ระบบนำเสนอหลักฐาน</title>
+<title>หลักฐานนิเทศ · โรงเรียนวัดบางปูน</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#9e1219">
 <meta name="claude:search" content="เว็บคลังหลักฐานสำหรับนำเสนอการนิเทศ ติดตาม ตรวจสอบ ประเมินผลการบริหารสถานศึกษาต่อเขตพื้นที่ แยกตาม 4 ด้านและนโยบาย มีรูปภาพ PDF และลิงก์ให้กรรมการเปิดดู ครูแต่ละฝ่ายล็อกอินอัปโหลดหลักฐานของตัวเอง และมีหน้าตรวจความพร้อมก่อนนำเสนอ โทนสีแดงขาว">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -915,7 +918,7 @@ const store = DEMO ? new LocalStore() : new FirebaseStore();
    ส่วนหัว / แท็บ
    ===================================================================== */
 function renderChrome() {
-  document.title = `${C.siteTitle || "ระบบนำเสนอหลักฐาน"} | ${C.schoolName || ""}`;
+  document.title = C.tabTitle || `หลักฐานนิเทศ · ${C.schoolName || ""}`;
   $("#schoolName").textContent = C.schoolName || "";
   $("#siteTitle").textContent = C.siteTitle || "";
   updateYearUI();
