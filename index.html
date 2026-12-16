@@ -1927,7 +1927,7 @@ function renderUsers() {
   let h = `<div class="pbanner"><div><div class="crumb"><a href="#/">หน้าแรก</a> › ผู้ดูแลระบบ</div>
       <div class="h1">บัญชีผู้ใช้และส่วนที่รับผิดชอบ</div>
       <div class="sub">1 ฝ่าย 1 บัญชี ครูในฝ่ายใช้บัญชีเดียวกันเข้าพร้อมกันได้หลายเครื่อง ระบบจะถามชื่อคนใช้งานในแต่ละเครื่องเพื่อบันทึกว่าใครอัปโหลด</div></div></div>
-    <div class="tools"><button class="btn pri" id="uNew">+ สร้างบัญชีฝ่าย</button><button class="btn" id="uBulk">+ สร้างหลายบัญชีพร้อมกัน</button>${Object.keys(state.secrets || {}).some(e => state.users[e]) ? `<button class="btn" id="uCopyAll">📋 คัดลอกทุกบัญชี</button>` : ""}</div>`;
+    <div class="tools"><button class="btn pri" id="uNew">+ สร้างบัญชีฝ่าย</button><button class="btn" id="uBulk">+ สร้างหลายบัญชีพร้อมกัน</button>${Object.keys(state.users).length ? `<button class="btn" id="uCopyAll">📋 คัดลอกทุกบัญชี</button>` : ""}</div>`;
 
   if (state.editUser) h += renderUserEditor();
   if (state.bulk) h += renderBulk();
@@ -1935,7 +1935,7 @@ function renderUsers() {
   h += `<div class="sec-h">บัญชีฝ่าย <span class="chip ok">${thn(users.length)} บัญชี</span></div>`;
   h += `<div class="card" style="overflow:auto">${users.length ? `<table class="todo"><thead><tr><th>ชื่อ</th><th>ชื่อผู้ใช้</th><th class="hide-sm">ฝ่าย</th><th>ส่วนที่รับผิดชอบ</th><th></th></tr></thead><tbody>
     ${users.map(([em, u]) => `<tr><td><b>${esc(u.name || "")}</b></td><td><code>${esc(userLabel(em))}</code></td><td class="hide-sm">${esc(u.faction || "")}</td><td>${esc(scopeText(u.scopes))}</td>
-      <td style="white-space:nowrap">${(state.secrets || {})[em] ? `<button class="btn sm pri" data-ucopy="${esc(em)}">📋 คัดลอก</button> <button class="btn sm" data-ureset="${esc(em)}" title="สุ่มรหัสผ่านใหม่ให้บัญชีนี้ (ครูในฝ่ายต้องใช้รหัสใหม่)">🔄 รีเซ็ตรหัส</button>` : `<button class="btn sm" data-upw="${esc(em)}" title="ระบบยังไม่มีรหัสของบัญชีนี้ (สร้างก่อนมีฟีเจอร์นี้) ใส่รหัสที่ครูจดไว้ เพื่อให้คัดลอกส่งต่อได้">🔑 ใส่รหัสที่จดไว้</button>`} <button class="btn sm" data-uedit="${esc(em)}">แก้ไขสิทธิ์</button> <button class="btn sm danger" data-udel="${esc(em)}">ปิดบัญชี</button></td></tr>`).join("")}
+      <td style="white-space:nowrap"><button class="btn sm pri" data-ucopy="${esc(em)}">📋 คัดลอก</button> <button class="btn sm" data-ureset="${esc(em)}" title="สุ่มรหัสผ่านใหม่ให้บัญชีนี้">🔄 รีเซ็ตรหัส</button> <button class="btn sm" data-uedit="${esc(em)}">แก้ไขสิทธิ์</button> <button class="btn sm danger" data-udel="${esc(em)}">ปิดบัญชี</button></td></tr>`).join("")}
     </tbody></table>` : `<div class="empty-note" style="padding:24px">ยังไม่มีบัญชี กด "สร้างบัญชีฝ่าย" เพื่อเริ่ม</div>`}</div>`;
   h += `<div class="sub" style="margin-top:14px">ผู้ดูแลระบบหลัก (แก้ได้ทุกส่วน): ${ADMINS.map(e => esc(userLabel(e))).join(", ")}
     · ครูลืมรหัสผ่าน: ${DEMO ? "ในโหมดทดลองให้ปิดบัญชีแล้วสร้างใหม่" : "ลบบัญชีใน Firebase Console › Authentication แล้วสร้างใหม่ด้วยชื่อผู้ใช้เดิม"}</div>`;
@@ -1956,29 +1956,45 @@ function renderUsers() {
   });
   if (state.editUser) bindUserEditor();
   if (state.bulk) bindBulk();
-  document.querySelectorAll("[data-ucopy]").forEach(b => b.onclick = () => copyText(accountText(b.dataset.ucopy), "ข้อความเข้าระบบ — " + (state.users[b.dataset.ucopy] || {}).name));
-  if ($("#uCopyAll")) $("#uCopyAll").onclick = () => copyText(Object.keys(state.users).filter(e => (state.secrets || {})[e]).map(accountText).join("\n\n────────────\n\n"), "ข้อมูลเข้าระบบทุกบัญชี");
-  document.querySelectorAll("[data-upw]").forEach(b => b.onclick = async () => {
-    const em = b.dataset.upw;
-    const v = await dialog("ใส่รหัสผ่านที่จดไว้", `บัญชี ${userLabel(em)} สร้างก่อนที่ระบบจะเก็บรหัสให้ ใส่รหัสที่จดไว้ตอนสร้าง เพื่อให้กดคัดลอกส่งครูได้ภายหลัง (ถ้าจำไม่ได้ ให้ลบบัญชีใน Firebase Console แล้วสร้างใหม่)`, { input: "", ok: "บันทึก", cancel: "ยกเลิก" });
-    if (typeof v !== "string" || !v.trim()) return;
-    toast("กำลังตรวจรหัสผ่าน…", 5000);
-    try { await store.verifyPassword(em, v.trim()); }
-    catch (e) { toast(/invalid|wrong|user-not-found/.test(e.code || "") ? "รหัสผ่านไม่ถูกต้อง ลองใหม่ หรือลบบัญชีใน Firebase Console แล้วสร้างใหม่" : authMsg(e), 6000); return; }
-    try { await store.saveSecret(em, v.trim()); (state.secrets = state.secrets || {})[em] = { pw: v.trim() }; renderUsers(); toast("รหัสถูกต้อง บันทึกแล้ว — กด 📋 คัดลอก ได้เลย", 4000); }
-    catch (e) { toast("บันทึกไม่สำเร็จ: " + (e.code || e.message) + " (วาง firestore.rules ตัวใหม่แล้วหรือยัง?)", 6000); }
+  document.querySelectorAll("[data-ucopy]").forEach(b => b.onclick = async () => {
+    const em = b.dataset.ucopy;
+    if (!(await ensureSecret(em))) return;
+    copyText(accountText(em), "ข้อความเข้าระบบ — " + ((state.users[em] || {}).name || userLabel(em)));
   });
+  if ($("#uCopyAll")) $("#uCopyAll").onclick = async () => {
+    const all = Object.keys(state.users), miss = all.filter(e => !(state.secrets || {})[e]);
+    for (const em of miss) { if (!(await ensureSecret(em))) break; }
+    const ok = all.filter(e => (state.secrets || {})[e]);
+    if (!ok.length) return;
+    copyText(ok.map(accountText).join("\n\n────────────\n\n"), `ข้อมูลเข้าระบบ ${thn(ok.length)} บัญชี` + (ok.length < all.length ? ` (ยังขาด ${thn(all.length - ok.length)} บัญชีที่ไม่ได้ใส่รหัส)` : ""));
+  };
   document.querySelectorAll("[data-ureset]").forEach(b => b.onclick = async () => {
-    const em = b.dataset.ureset, old = ((state.secrets || {})[em] || {}).pw;
-    if (!(await askConfirm(`ตั้งรหัสผ่านใหม่ให้ ${userLabel(em)} ? รหัสเดิมจะใช้ไม่ได้ทันที ครูในฝ่ายต้องใช้รหัสใหม่`))) return;
+    const em = b.dataset.ureset;
+    let old = ((state.secrets || {})[em] || {}).pw;
+    if (!old) {
+      const v = await dialog("รีเซ็ตรหัสผ่าน", `ใส่รหัสผ่านปัจจุบันของ ${userLabel(em)} ก่อน 1 ครั้ง (ถ้าจำไม่ได้: Firebase Console › Authentication › Users ลบบัญชีนี้ แล้วสร้างใหม่ด้วยชื่อผู้ใช้เดิม)`, { input: "", ok: "ถัดไป", cancel: "ยกเลิก" });
+      if (typeof v !== "string" || !v.trim()) return;
+      old = v.trim();
+    } else if (!(await askConfirm(`ตั้งรหัสผ่านใหม่ให้ ${userLabel(em)} ? รหัสเดิมจะใช้ไม่ได้ทันที ครูในฝ่ายต้องใช้รหัสใหม่`))) return;
     const npw = randPw();
     toast("กำลังตั้งรหัสใหม่…", 6000);
     try {
       await store.resetPassword(em, old, npw);
-      await store.saveSecret(em, npw); state.secrets[em] = { pw: npw };
+      await store.saveSecret(em, npw); (state.secrets = state.secrets || {})[em] = { pw: npw };
       renderUsers(); copyText(accountText(em), "ตั้งรหัสใหม่แล้ว — " + ((state.users[em] || {}).name || userLabel(em)));
-    } catch (e) { toast(/invalid|wrong/.test(e.code || "") ? "รหัสเดิมที่เก็บไว้ไม่ถูกต้อง ลบบัญชีใน Firebase Console แล้วสร้างใหม่" : authMsg(e), 6000); }
+    } catch (e) { toast(/invalid|wrong|user-not-found/.test(e.code || "") ? "รหัสผ่านปัจจุบันไม่ถูกต้อง — ถ้าจำไม่ได้ ให้ลบบัญชีใน Firebase Console แล้วสร้างใหม่" : authMsg(e), 7000); }
   });
+}
+// ถ้ายังไม่มีรหัสในระบบ (บัญชีสร้างก่อนมีฟีเจอร์นี้) ให้ใส่รหัสที่จดไว้ 1 ครั้ง ระบบตรวจว่าถูกต้องก่อนเก็บ
+async function ensureSecret(em) {
+  if ((state.secrets || {})[em]) return true;
+  const v = await dialog("ใส่รหัสผ่านของบัญชีนี้ 1 ครั้ง", `ระบบยังไม่มีรหัสของ ${userLabel(em)} (สร้างก่อนมีปุ่มคัดลอก) ใส่รหัสที่จดไว้ตอนสร้าง ครั้งต่อไปกดคัดลอกได้ทันที — ถ้าจำไม่ได้ ให้กด 🔄 รีเซ็ตรหัส หรือลบบัญชีใน Firebase Console แล้วสร้างใหม่`, { input: "", ok: "ตรวจและบันทึก", cancel: "ข้าม" });
+  if (typeof v !== "string" || !v.trim()) return false;
+  toast("กำลังตรวจรหัสผ่าน…", 5000);
+  try { await store.verifyPassword(em, v.trim()); }
+  catch (e) { toast(/invalid|wrong|user-not-found/.test(e.code || "") ? `รหัสผ่านของ ${userLabel(em)} ไม่ถูกต้อง` : authMsg(e), 6000); return false; }
+  try { await store.saveSecret(em, v.trim()); (state.secrets = state.secrets || {})[em] = { pw: v.trim() }; $("#toast").hidden = true; return true; }
+  catch (e) { toast("บันทึกไม่สำเร็จ: " + (e.code || e.message) + " (วาง firestore.rules ตัวใหม่แล้วหรือยัง?)", 7000); return false; }
 }
 function accountText(em) {
   const u = state.users[em] || {}, pw = ((state.secrets || {})[em] || {}).pw || "";
