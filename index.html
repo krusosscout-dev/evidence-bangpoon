@@ -760,6 +760,9 @@ class LocalStore {
   async listUsers() { return this._map("users"); }
   async saveUser(email, data) { const a = await this._map("users"); a[email] = data; await this._put("users", a); }
   async deleteUser(email) { const a = await this._map("users"); delete a[email]; await this._put("users", a); }
+  async listSecrets() { return this._map("secrets"); }
+  async saveSecret(email, pw) { const a = await this._map("secrets"); a[email] = { pw, at: Date.now() }; await this._put("secrets", a); }
+  async deleteSecret(email) { const a = await this._map("secrets"); delete a[email]; await this._put("secrets", a); }
   async _accounts() { return this._map("accounts"); }
   async createAccount(email, pw) {
     const a = await this._accounts();
@@ -856,6 +859,10 @@ class FirebaseStore {
   listUsers() { return this._all("users"); }
   saveUser(email, data) { return this.fs.setDoc(this.fs.doc(this.db, "users", email), data); }
   deleteUser(email) { return this.fs.deleteDoc(this.fs.doc(this.db, "users", email)); }
+  // รหัสผ่านบัญชีฝ่าย เก็บให้ผู้ดูแลคัดลอกส่งครูได้ (กฎความปลอดภัย: อ่าน/เขียนได้เฉพาะผู้ดูแล)
+  listSecrets() { return this._all("secrets"); }
+  saveSecret(email, pw) { return this.fs.setDoc(this.fs.doc(this.db, "secrets", email), { pw, at: Date.now() }); }
+  deleteSecret(email) { return this.fs.deleteDoc(this.fs.doc(this.db, "secrets", email)); }
   // บัญชีครู: ใช้แอปสำรองสร้างบัญชี เพื่อไม่ให้แอดมินหลุดออกจากระบบ
   async createAccount(email, pw) {
     if (!this.auth2) {
@@ -1902,7 +1909,7 @@ function renderUsers() {
   let h = `<div class="pbanner"><div><div class="crumb"><a href="#/">หน้าแรก</a> › ผู้ดูแลระบบ</div>
       <div class="h1">บัญชีผู้ใช้และส่วนที่รับผิดชอบ</div>
       <div class="sub">1 ฝ่าย 1 บัญชี ครูในฝ่ายใช้บัญชีเดียวกันเข้าพร้อมกันได้หลายเครื่อง ระบบจะถามชื่อคนใช้งานในแต่ละเครื่องเพื่อบันทึกว่าใครอัปโหลด</div></div></div>
-    <div class="tools"><button class="btn pri" id="uNew">+ สร้างบัญชีฝ่าย</button><button class="btn" id="uBulk">+ สร้างหลายบัญชีพร้อมกัน</button></div>`;
+    <div class="tools"><button class="btn pri" id="uNew">+ สร้างบัญชีฝ่าย</button><button class="btn" id="uBulk">+ สร้างหลายบัญชีพร้อมกัน</button>${Object.keys(state.secrets || {}).some(e => state.users[e]) ? `<button class="btn" id="uCopyAll">📋 คัดลอกทุกบัญชี</button>` : ""}</div>`;
 
   if (state.editUser) h += renderUserEditor();
   if (state.bulk) h += renderBulk();
@@ -1910,7 +1917,7 @@ function renderUsers() {
   h += `<div class="sec-h">บัญชีฝ่าย <span class="chip ok">${thn(users.length)} บัญชี</span></div>`;
   h += `<div class="card" style="overflow:auto">${users.length ? `<table class="todo"><thead><tr><th>ชื่อ</th><th>ชื่อผู้ใช้</th><th class="hide-sm">ฝ่าย</th><th>ส่วนที่รับผิดชอบ</th><th></th></tr></thead><tbody>
     ${users.map(([em, u]) => `<tr><td><b>${esc(u.name || "")}</b></td><td><code>${esc(userLabel(em))}</code></td><td class="hide-sm">${esc(u.faction || "")}</td><td>${esc(scopeText(u.scopes))}</td>
-      <td style="white-space:nowrap"><button class="btn sm" data-uedit="${esc(em)}">แก้ไขสิทธิ์</button> <button class="btn sm danger" data-udel="${esc(em)}">ปิดบัญชี</button></td></tr>`).join("")}
+      <td style="white-space:nowrap">${(state.secrets || {})[em] ? `<button class="btn sm pri" data-ucopy="${esc(em)}">📋 คัดลอกข้อมูลเข้าระบบ</button>` : `<button class="btn sm" data-upw="${esc(em)}" title="ระบบยังไม่มีรหัสของบัญชีนี้ (สร้างก่อนมีฟีเจอร์นี้) ใส่รหัสที่ครูจดไว้ เพื่อให้คัดลอกส่งต่อได้">🔑 ใส่รหัสที่จดไว้</button>`} <button class="btn sm" data-uedit="${esc(em)}">แก้ไขสิทธิ์</button> <button class="btn sm danger" data-udel="${esc(em)}">ปิดบัญชี</button></td></tr>`).join("")}
     </tbody></table>` : `<div class="empty-note" style="padding:24px">ยังไม่มีบัญชี กด "สร้างบัญชีฝ่าย" เพื่อเริ่ม</div>`}</div>`;
   h += `<div class="sub" style="margin-top:14px">ผู้ดูแลระบบหลัก (แก้ได้ทุกส่วน): ${ADMINS.map(e => esc(userLabel(e))).join(", ")}
     · ครูลืมรหัสผ่าน: ${DEMO ? "ในโหมดทดลองให้ปิดบัญชีแล้วสร้างใหม่" : "ลบบัญชีใน Firebase Console › Authentication แล้วสร้างใหม่ด้วยชื่อผู้ใช้เดิม"}</div>`;
@@ -1927,10 +1934,40 @@ function renderUsers() {
   document.querySelectorAll("[data-udel]").forEach(b => b.onclick = async () => {
     const em = b.dataset.udel;
     if (!(await askConfirm(`ปิดบัญชี ${userLabel(em)} ? ครูคนนี้จะเข้ามาแก้ไขไม่ได้อีก (ไฟล์ที่อัปโหลดไว้ยังอยู่ และเปิดสิทธิ์คืนได้โดยสร้างบัญชีชื่อเดิม)`))) return;
-    try { await store.deleteUser(em); delete state.users[em]; renderUsers(); toast("ปิดบัญชีแล้ว"); } catch (e) { toast("ไม่สำเร็จ: " + (e.code || e.message)); }
+    try { await store.deleteUser(em); delete state.users[em]; try { await store.deleteSecret(em); delete (state.secrets || {})[em]; } catch (er) {} renderUsers(); toast("ปิดบัญชีแล้ว"); } catch (e) { toast("ไม่สำเร็จ: " + (e.code || e.message)); }
   });
   if (state.editUser) bindUserEditor();
   if (state.bulk) bindBulk();
+  document.querySelectorAll("[data-ucopy]").forEach(b => b.onclick = () => copyText(accountText(b.dataset.ucopy), "ข้อความเข้าระบบ — " + (state.users[b.dataset.ucopy] || {}).name));
+  if ($("#uCopyAll")) $("#uCopyAll").onclick = () => copyText(Object.keys(state.users).filter(e => (state.secrets || {})[e]).map(accountText).join("\n\n────────────\n\n"), "ข้อมูลเข้าระบบทุกบัญชี");
+  document.querySelectorAll("[data-upw]").forEach(b => b.onclick = async () => {
+    const em = b.dataset.upw;
+    const v = await dialog("ใส่รหัสผ่านที่จดไว้", `บัญชี ${userLabel(em)} สร้างก่อนที่ระบบจะเก็บรหัสให้ ใส่รหัสที่จดไว้ตอนสร้าง เพื่อให้กดคัดลอกส่งครูได้ภายหลัง (ถ้าจำไม่ได้ ให้ลบบัญชีใน Firebase Console แล้วสร้างใหม่)`, { input: "", ok: "บันทึก", cancel: "ยกเลิก" });
+    if (typeof v !== "string" || !v.trim()) return;
+    try { await store.saveSecret(em, v.trim()); (state.secrets = state.secrets || {})[em] = { pw: v.trim() }; renderUsers(); toast("บันทึกแล้ว กดคัดลอกได้เลย"); }
+    catch (e) { toast("บันทึกไม่สำเร็จ: " + (e.code || e.message)); }
+  });
+}
+function accountText(em) {
+  const u = state.users[em] || {}, pw = ((state.secrets || {})[em] || {}).pw || "";
+  return `🔐 บัญชีเข้าระบบนำเสนอหลักฐานการนิเทศ\n${u.name || userLabel(em)}\n\n🌐 ${siteUrl()}\n👤 ชื่อผู้ใช้: ${userLabel(em)}\n🔑 รหัสผ่าน: ${pw}\n\nกด "เข้าสู่ระบบสำหรับครู" แล้วใส่ชื่อผู้ใช้และรหัสผ่าน\nส่วนที่อัปโหลดได้: ${scopeText(u.scopes)}\nใช้บัญชีนี้ร่วมกันในฝ่าย เข้าพร้อมกันได้หลายเครื่อง\n⚠️ กรุณาอย่าส่งต่อนอกฝ่าย`;
+}
+// คัดลอก + แสดงข้อความให้ลากคลุมเองได้ (เผื่อเบราว์เซอร์ไม่อนุญาตให้คัดลอกอัตโนมัติ)
+async function copyText(txt, title) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+  const d = $("#dlg");
+  d.innerHTML = `<div class="dbox" style="width:min(560px,100%)"><div class="dt">${esc(title || "คัดลอกข้อความ")}</div>
+    <div class="dm">${ok ? "✅ คัดลอกแล้ว นำไปวางในไลน์ได้เลย" : "กดปุ่มคัดลอก หรือกดค้างที่ข้อความเพื่อคัดลอก"}</div>
+    <textarea class="inp" id="cpTxt" readonly style="min-height:220px;font-family:inherit;font-size:14px">${esc(txt)}</textarea>
+    <div class="da"><button class="btn" id="cpAgain">คัดลอกอีกครั้ง</button><button class="btn pri" id="cpOk">เสร็จสิ้น</button></div></div>`;
+  d.hidden = false;
+  const ta = $("#cpTxt"); ta.focus(); ta.select();
+  $("#cpOk").onclick = () => { d.hidden = true; d.innerHTML = ""; };
+  $("#cpAgain").onclick = async () => {
+    ta.select();
+    try { await navigator.clipboard.writeText(txt); toast("คัดลอกแล้ว"); } catch (e) { try { document.execCommand("copy"); toast("คัดลอกแล้ว"); } catch (er) { toast("ลากคลุมข้อความแล้วกดคัดลอกเอง"); } }
+  };
 }
 
 function scopePicker(sc) {
@@ -2030,6 +2067,7 @@ async function createOne(username, pw, data, quiet) {
   }
   await store.saveUser(em, data);
   state.users[em] = data;
+  if (!reused) { try { await store.saveSecret(em, pw); (state.secrets = state.secrets || {})[em] = { pw }; } catch (e) { console.warn(e); } }
   return { username: un, pw: reused ? "(ใช้รหัสผ่านเดิม)" : pw, name: data.name, scopes: data.scopes };
 }
 
@@ -2039,7 +2077,7 @@ function showSlips(list) {
   const txt = ok.map(x => `${x.name}\nชื่อผู้ใช้: ${x.username}\nรหัสผ่าน: ${x.pw}\nเข้าใช้ที่: ${siteUrl()}`).join("\n\n");
   const d = $("#dlg");
   d.innerHTML = `<div class="dbox" style="width:min(640px,100%)"><div class="dt">สร้างบัญชีแล้ว ${thn(ok.length)} บัญชี</div>
-    <div class="dm">คัดลอกส่งให้แต่ละฝ่าย (ส่งส่วนตัว ไม่ส่งในกลุ่มรวม) — <b>รหัสผ่านจะแสดงครั้งนี้ครั้งเดียว</b> ครูในฝ่ายใช้บัญชีเดียวกันเข้าพร้อมกันได้หลายเครื่อง</div>
+    <div class="dm">คัดลอกส่งให้แต่ละฝ่าย (ส่งส่วนตัว ไม่ส่งในกลุ่มรวม) — ภายหลังกดปุ่ม <b>📋 คัดลอกข้อมูลเข้าระบบ</b> ในหน้านี้ได้ทุกเมื่อ ครูในฝ่ายใช้บัญชีเดียวกันเข้าพร้อมกันได้หลายเครื่อง</div>
     <div class="slips">${ok.map(x => `<div class="slip"><b>${esc(x.name)}</b><span>ชื่อผู้ใช้ <code>${esc(x.username)}</code></span><span>รหัสผ่าน <code>${esc(x.pw)}</code></span><small>${esc(scopeText(x.scopes))}</small></div>`).join("")}</div>
     ${bad.length ? `<div class="dm" style="color:var(--bad)">สร้างไม่สำเร็จ: ${bad.map(x => esc(x.username + " (" + x.error + ")")).join(", ")}</div>` : ""}
     <div class="da"><button class="btn" id="slipCopy">คัดลอกทั้งหมด</button><button class="btn pri" id="slipOk">เสร็จสิ้น</button></div></div>`;
@@ -2588,7 +2626,7 @@ async function fillSample() {
 async function reloadData() {
   blobCache.clear();
   state.ev = await store.loadEvidence();
-  if (isAdmin()) state.users = await store.listUsers();
+  if (isAdmin()) { state.users = await store.listUsers(); try { state.secrets = await store.listSecrets(); } catch (e) {} }
   if (realStaff()) state.track = await store.loadTrack();
   renderTabs(parseRoute()); route();
 }
@@ -2658,6 +2696,7 @@ async function start() {
       if (ADMINS.includes(em)) {
         state.role = "admin"; state.displayName = userLabel(em) === "admin" ? "ผู้ดูแลระบบ" : (u.name || em);
         try { state.users = await store.listUsers(); await store.syncSettings(); } catch (e) { console.warn(e); }
+        try { state.secrets = await store.listSecrets(); } catch (e) { state.secrets = {}; console.warn(e); }
       } else {
         try {
           const m = await store.getUser(em);

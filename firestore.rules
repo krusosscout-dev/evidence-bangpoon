@@ -67,6 +67,11 @@ service cloud.firestore {
       }
     }
 
+    // รหัสผ่านบัญชีฝ่าย (ให้ผู้ดูแลคัดลอกส่งครูได้ภายหลัง) — เห็นได้เฉพาะผู้ดูแลระบบหลักเท่านั้น
+    match /secrets/{email} {
+      allow read, write: if isAdmin();
+    }
+
     // บัญชีครูและส่วนที่รับผิดชอบ — ผู้ดูแลจัดการ ครูอ่านของตัวเองได้
     match /users/{email} {
       allow read: if isAdmin() || (signedIn() && myEmail() == email);
