@@ -1976,7 +1976,10 @@ function renderUsers() {
       if (typeof v !== "string" || !v.trim()) return;
       old = v.trim();
     } else if (!(await askConfirm(`ตั้งรหัสผ่านใหม่ให้ ${userLabel(em)} ? รหัสเดิมจะใช้ไม่ได้ทันที ครูในฝ่ายต้องใช้รหัสใหม่`))) return;
-    const npw = randPw();
+    const nv = await dialog("รหัสผ่านใหม่", `ตั้งรหัสผ่านใหม่ให้ ${userLabel(em)} (แก้เองได้ อย่างน้อย 6 ตัวอักษร)`, { input: randPw(), ok: "ตั้งรหัสนี้", cancel: "ยกเลิก" });
+    if (typeof nv !== "string") return;
+    const npw = nv.trim();
+    if (npw.length < 6) { toast("รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร"); return; }
     toast("กำลังตั้งรหัสใหม่…", 6000);
     try {
       await store.resetPassword(em, old, npw);
@@ -2143,6 +2146,9 @@ function renderBulk() {
     <div class="lbl">พิมพ์ 1 บัญชีต่อ 1 บรรทัด: <b>ชื่อที่แสดง, ชื่อผู้ใช้, ฝ่าย</b> (ฝ่าย: วิชาการ / งบประมาณ / บุคคล / ทั่วไป / นโยบาย ศธ / นโยบาย สพป) ระบบสุ่มรหัสผ่านและกำหนดด้านตามฝ่ายให้ แก้สิทธิ์รายข้อทีหลังได้</div>
     <textarea class="inp" id="bText" style="min-height:140px;font-family:inherit" placeholder="ฝ่ายบริหารงานวิชาการ, wichakarn, วิชาการ&#10;ฝ่ายบริหารงานงบประมาณ, ngoppraman, งบประมาณ&#10;ฝ่ายบริหารงานบุคคล, bukkhon, บุคคล&#10;ฝ่ายบริหารงานทั่วไป, thuapai, ทั่วไป">${esc(state.bulk.text)}</textarea>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+      <label class="lbl" style="margin:0">รหัสผ่านเดียวกันทุกบัญชี (เว้นว่าง = สุ่มให้แต่ละบัญชี)</label>
+      <input class="inp" id="bPw" value="${esc(state.bulk.pw || "")}" placeholder="เช่น bp666666" autocomplete="off" style="max-width:200px">
+    </div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
       <button class="btn pri" id="bGo">สร้างบัญชีทั้งหมด</button><button class="btn" id="bCancel">ยกเลิก</button>
       <span class="muted" id="bProg" style="font-size:13.5px"></span></div></div>`;
 }
@@ -2161,17 +2167,19 @@ function bindBulk() {
   $("#bGo").onclick = async () => {
     const lines = $("#bText").value.split(/\n/).map(x => x.trim()).filter(Boolean);
     state.bulk.text = $("#bText").value;
+    const samePw = $("#bPw").value.trim(); state.bulk.pw = samePw;
+    if (samePw && samePw.length < 6) { toast("รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร"); return; }
     if (!lines.length) { toast("พิมพ์รายชื่ออย่างน้อย 1 บรรทัด"); return; }
     const out = [];
     $("#bGo").disabled = true;
     for (let i = 0; i < lines.length; i++) {
       $("#bProg").textContent = `กำลังสร้าง ${i + 1}/${lines.length}…`;
-      const [name, un, fac] = lines[i].split(/\s*[,\t]\s*/);
+      const [name, un, fac, linePw] = lines[i].split(/\s*[,\t]\s*/);
       const faction = parseFaction(fac);
       const scopes = (PRESET[faction] || []).slice();
       if (!un) { out.push({ username: name || `บรรทัด ${i + 1}`, error: "ไม่มีชื่อผู้ใช้" }); continue; }
       if (!scopes.length) { out.push({ username: un, error: "ไม่ระบุฝ่าย" }); continue; }
-      try { out.push(await createOne(un, randPw(), { name: name || un, faction, scopes, at: Date.now() }, true)); }
+      try { out.push(await createOne(un, (linePw || samePw || randPw()), { name: name || un, faction, scopes, at: Date.now() }, true)); }
       catch (e) { out.push({ username: un, error: authMsg(e) }); }
     }
     state.bulk = null; renderUsers(); showSlips(out);
