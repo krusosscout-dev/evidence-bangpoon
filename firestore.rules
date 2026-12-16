@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    // ผู้ดูแลระบบหลัก = ชื่อผู้ใช้ใน admins ของ config.js + "@" + accountDomain
+    // เช่น admins: ["admin"], accountDomain: "bangpoon.school"  →  'admin@bangpoon.school'
+    function isAdmin() {
+      return signedIn() && myEmail() in [
+        'admin@bangpoon.school'
+      ];
+    }
+
+    // ครูที่ผู้ดูแลสร้างบัญชีให้ (มีเอกสารใน users/{บัญชี}) — ถ้าปิดบัญชี เอกสารนี้ถูกลบ สิทธิ์หายทันที
+    function isMember() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(myEmail()));
+    }
+
+    // ครูแก้ได้เฉพาะปีงบประมาณปัจจุบัน (ปีเก่าเป็นข้อมูลย้อนหลัง ดูได้อย่างเดียว)
+    function isCurrentYear(year) {
+      return get(/databases/$(database)/documents/meta/settings).data.currentYear == year;
+    }
+
+    // รหัสหลักฐานมีรูปแบบ s1-2-3 (ด้าน-ข้อ-ลำดับ)
+    // ผู้ดูแลแก้ได้ทุกส่วนทุกปี / ครูแก้ได้ถ้าได้รับ "ทั้งด้าน" (s1) หรือ "รายข้อ" (s6-9) และเป็นปีปัจจุบัน
+    function canEdit(year, evId) {
+      let p = evId.split('-');
+      return isAdmin() || (isMember() && isCurrentYear(year) &&
+        get(/databases/$(database)/documents/users/$(myEmail())).data.scopes
+          .hasAny([p[0], p[0] + '-' + p[1]]));
+    }
+
+    // ปีงบประมาณปัจจุบัน (ระบบบันทึกให้เองตอนผู้ดูแลเข้าสู่ระบบ)
+    match /meta/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ข้อมูลแยกตามปีงบประมาณ: years/2570/... , years/2571/...
+    match /years/{year} {
+      // หลักฐาน (สถานะ รายชื่อไฟล์ ลิงก์) — ทุกคนเปิดดูได้
+      match /evidence/{id} {
+        allow read: if true;
+        allow write: if canEdit(year, id);
+      }
+      // ไฟล์รูป/PDF แบ่งเป็นชิ้น รหัสไฟล์ขึ้นต้นด้วยรหัสหลักฐาน เช่น s1-2-3_abc
+      match /blobs/{fileId}/chunks/{n} {
+        allow read: if true;
+        allow write: if canEdit(year, fileId.split('_')[0]);
+      }
+      // ข้อมูลพื้นฐานโรงเรียน (นักเรียน ครู ห้องเรียน) — ทุกคนดูได้ แก้ได้: ผู้ดูแล หรือครูที่ได้สิทธิ์ "ข้อมูลพื้นฐาน"
+      match /info/{doc} {
+        allow read: if true;
+        allow write: if isAdmin() || (isMember() && isCurrentYear(year) &&
+          get(/databases/$(database)/documents/users/$(myEmail())).data.scopes.hasAny(['info']));
+      }
+      // ผู้รับผิดชอบ กำหนดเสร็จ หมายเหตุ — เห็นเฉพาะครูในระบบ
+      match /track/{id} {
+        allow read: if isAdmin() || isMember();
+        allow write: if canEdit(year, id);
+      }
+    }
+
+    // บัญชีครูและส่วนที่รับผิดชอบ — ผู้ดูแลจัดการ ครูอ่านของตัวเองได้
+    match /users/{email} {
+      allow read: if isAdmin() || (signedIn() && myEmail() == email);
+      allow write: if isAdmin();
+    }
+  }
+}
