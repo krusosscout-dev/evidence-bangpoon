@@ -47,11 +47,11 @@ window.SITE_CONFIG = {
   // ค่าจาก Firebase Console > Project settings > Your apps > Web app
   // ถ้าเว้นว่าง เว็บจะทำงานแบบ "โหมดทดลอง" เก็บข้อมูลในเครื่องที่เปิดเท่านั้น
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyCvXlpQSS0n-Q9AknoOHWyU2EWt5WLUKeg",
+    authDomain: "ts-evidence-bangpoon.firebaseapp.com",
+    projectId: "ts-evidence-bangpoon",
+    storageBucket: "ts-evidence-bangpoon.firebasestorage.app",
+    messagingSenderId: "8470434517",
+    appId: "1:8470434517:web:262318c730d3d74127c85c"
   }
 };
