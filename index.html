@@ -591,8 +591,8 @@ const CUR_YEAR = String(C.currentYear || YEARS[YEARS.length - 1]);
 if (!YEARS.includes(CUR_YEAR)) YEARS.push(CUR_YEAR);
 const yk = k => `${state.year}:${k}`;   // คีย์ข้อมูลแยกตามปี (โหมดทดลอง)
 const ADMINS = [];
-const FACTIONS = ["ฝ่ายบริหารงานวิชาการ", "ฝ่ายบริหารงานงบประมาณ", "ฝ่ายบริหารงานบุคคล", "ฝ่ายบริหารงานทั่วไป", "อื่น ๆ"];
-const PRESET = { "ฝ่ายบริหารงานวิชาการ": ["s1"], "ฝ่ายบริหารงานงบประมาณ": ["s2"], "ฝ่ายบริหารงานบุคคล": ["s3"], "ฝ่ายบริหารงานทั่วไป": ["s4"] };
+const FACTIONS = ["ฝ่ายบริหารงานวิชาการ", "ฝ่ายบริหารงานงบประมาณ", "ฝ่ายบริหารงานบุคคล", "ฝ่ายบริหารงานทั่วไป", "นโยบายทางการศึกษา (ศธ.)", "นโยบายและจุดเน้น สพป.สิงห์บุรี", "อื่น ๆ"];
+const PRESET = { "ฝ่ายบริหารงานวิชาการ": ["s1"], "ฝ่ายบริหารงานงบประมาณ": ["s2"], "ฝ่ายบริหารงานบุคคล": ["s3"], "ฝ่ายบริหารงานทั่วไป": ["s4"], "นโยบายทางการศึกษา (ศธ.)": ["s5"], "นโยบายและจุดเน้น สพป.สิงห์บุรี": ["s6"] };
 
 const CHUNK = 700000;            // ความยาว base64 ต่อ 1 เอกสาร Firestore (จำกัด 1 MB)
 const MAX_PDF = 15 * 1024 * 1024; // PDF ไม่เกิน 15 MB
@@ -2039,7 +2039,7 @@ function showSlips(list) {
   const txt = ok.map(x => `${x.name}\nชื่อผู้ใช้: ${x.username}\nรหัสผ่าน: ${x.pw}\nเข้าใช้ที่: ${siteUrl()}`).join("\n\n");
   const d = $("#dlg");
   d.innerHTML = `<div class="dbox" style="width:min(640px,100%)"><div class="dt">สร้างบัญชีแล้ว ${thn(ok.length)} บัญชี</div>
-    <div class="dm">คัดลอกหรือจดส่งให้ครูแต่ละคน — <b>รหัสผ่านจะแสดงครั้งนี้ครั้งเดียว</b> ครูเปลี่ยนรหัสเองได้ที่ปุ่ม 🔑 หลังเข้าสู่ระบบ</div>
+    <div class="dm">คัดลอกส่งให้แต่ละฝ่าย (ส่งส่วนตัว ไม่ส่งในกลุ่มรวม) — <b>รหัสผ่านจะแสดงครั้งนี้ครั้งเดียว</b> ครูในฝ่ายใช้บัญชีเดียวกันเข้าพร้อมกันได้หลายเครื่อง</div>
     <div class="slips">${ok.map(x => `<div class="slip"><b>${esc(x.name)}</b><span>ชื่อผู้ใช้ <code>${esc(x.username)}</code></span><span>รหัสผ่าน <code>${esc(x.pw)}</code></span><small>${esc(scopeText(x.scopes))}</small></div>`).join("")}</div>
     ${bad.length ? `<div class="dm" style="color:var(--bad)">สร้างไม่สำเร็จ: ${bad.map(x => esc(x.username + " (" + x.error + ")")).join(", ")}</div>` : ""}
     <div class="da"><button class="btn" id="slipCopy">คัดลอกทั้งหมด</button><button class="btn pri" id="slipOk">เสร็จสิ้น</button></div></div>`;
@@ -2054,7 +2054,7 @@ function showSlips(list) {
 function renderBulk() {
   return `<div class="card admin" style="background:#fff;border-style:solid;border-color:#e8c7c7;margin-bottom:8px">
     <div class="blk-h">สร้างหลายบัญชีพร้อมกัน</div>
-    <div class="lbl">พิมพ์ 1 บัญชีต่อ 1 บรรทัด: <b>ชื่อที่แสดง, ชื่อผู้ใช้, ฝ่าย</b> (ฝ่าย: วิชาการ / งบประมาณ / บุคคล / ทั่วไป) ระบบสุ่มรหัสผ่านและกำหนดด้านตามฝ่ายให้ แก้สิทธิ์รายข้อทีหลังได้</div>
+    <div class="lbl">พิมพ์ 1 บัญชีต่อ 1 บรรทัด: <b>ชื่อที่แสดง, ชื่อผู้ใช้, ฝ่าย</b> (ฝ่าย: วิชาการ / งบประมาณ / บุคคล / ทั่วไป / นโยบาย ศธ / นโยบาย สพป) ระบบสุ่มรหัสผ่านและกำหนดด้านตามฝ่ายให้ แก้สิทธิ์รายข้อทีหลังได้</div>
     <textarea class="inp" id="bText" style="min-height:140px;font-family:inherit" placeholder="ฝ่ายบริหารงานวิชาการ, wichakarn, วิชาการ&#10;ฝ่ายบริหารงานงบประมาณ, ngoppraman, งบประมาณ&#10;ฝ่ายบริหารงานบุคคล, bukkhon, บุคคล&#10;ฝ่ายบริหารงานทั่วไป, thuapai, ทั่วไป">${esc(state.bulk.text)}</textarea>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
       <button class="btn pri" id="bGo">สร้างบัญชีทั้งหมด</button><button class="btn" id="bCancel">ยกเลิก</button>
@@ -2062,6 +2062,8 @@ function renderBulk() {
 }
 function parseFaction(t) {
   t = String(t || "");
+  if (/สพป|จุดเน้น/.test(t)) return "นโยบายและจุดเน้น สพป.สิงห์บุรี";
+  if (/ศธ|นโยบาย/.test(t)) return "นโยบายทางการศึกษา (ศธ.)";
   if (/วิชาการ/.test(t)) return "ฝ่ายบริหารงานวิชาการ";
   if (/งบ/.test(t)) return "ฝ่ายบริหารงานงบประมาณ";
   if (/บุคคล/.test(t)) return "ฝ่ายบริหารงานบุคคล";
