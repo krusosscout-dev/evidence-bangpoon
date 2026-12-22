@@ -978,7 +978,17 @@
   .wb-pill{align-self:flex-start;max-width:100%;padding:5px 16px;border-radius:999px;border:1.5px solid rgba(255,212,110,.6);background:rgba(255,212,110,.1);font-size:14.5px;font-weight:600;color:#ffe6a8}
   .wb-h{margin:0;font-size:clamp(52px,7vw,96px);line-height:1.12;font-weight:800;background:linear-gradient(180deg,#fffbe8,#ffd46e 45%,#e7952b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,190,80,.5)) drop-shadow(0 4px 0 rgba(60,8,18,.8))}
   .wb-g{display:flex;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,28px);font-weight:600}.wb-g i{flex:0 0 46px;height:3px;border-radius:2px;background:#ffd46e;box-shadow:0 0 10px #ffd46e}
-  .wb-row{display:flex;gap:14px;align-items:stretch}.wb-row .wb-card{flex:1;min-width:0;justify-content:center;align-items:stretch;text-align:center;gap:2px}.wb-card b,.wb-card span{display:block;min-width:0;max-width:100%}
+  .wb-row{display:flex;gap:14px;align-items:stretch}.wb-row .wb-card{flex:1;min-width:0;justify-content:center;align-items:stretch;text-align:center;gap:2px}.wb-card .wb-ct b,.wb-card .wb-ct span{display:block;min-width:0;max-width:100%}
+  .wb-ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .wb-org{display:block;min-width:0;max-width:100%;width:100%;white-space:nowrap;overflow:hidden;font-size:clamp(15px,1.6vw,21px);color:#f3dcc6;font-weight:500;line-height:1.4}
+  .wb-card.has-ph{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ph ct";align-items:center;column-gap:22px;row-gap:10px;text-align:left}
+  .wb-card.has-ph .wb-ph{grid-area:ph}.wb-card.has-ph .wb-ct{grid-area:ct}.wb-card .wb-ct .wb-org{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,212,110,.3);font-size:clamp(15px,1.4vw,20px);color:#f3dcc6;font-weight:500}.wb-slide .wb-ct .wb-org{font-size:24px}
+  .wb-ph{flex:none;display:block;width:clamp(120px,11vw,175px);aspect-ratio:700/785;border-radius:18px;padding:4px;background:linear-gradient(140deg,#fff3c4,#ffd46e 50%,#e7952b);box-shadow:0 0 0 3px rgba(58,6,17,.9),0 0 30px rgba(255,190,80,.45)}
+  .wb-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:14px;padding:0}
+  .wb-slide .wb-ph{width:200px}
+  .wb-card.has-ph .wb-ct b{font-size:clamp(28px,3.1vw,46px)}.wb:not(.wb-slide) .wb-ph{width:clamp(92px,8vw,160px)}
+  @media (max-width:1400px){.wb:not(.wb-slide) .wb-card.has-ph{grid-template-columns:auto;grid-template-areas:"ph" "ct";justify-items:center;text-align:center}.wb:not(.wb-slide) .wb-card.has-ph .wb-ct{width:100%}.wb:not(.wb-slide) .wb-card.has-ph .wb-ph{width:120px}}
+  .wb-slide .wb-card.has-ph .wb-ct b{font-size:66px}
   .wb-qr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,212,110,.45)}
   .wb-qrbox{display:block;width:118px;height:118px;padding:5px;background:#fff;border-radius:10px;box-sizing:content-box}
   .wb-qrbox img,.wb-qrbox canvas{display:block;width:118px!important;height:118px!important}
@@ -990,25 +1000,40 @@
   .wb-card b{font-size:clamp(34px,4.6vw,64px);line-height:1.2;color:#fff;text-shadow:0 0 20px rgba(255,212,110,.35)}
   .wb-card span{font-size:clamp(17px,1.9vw,25px);font-weight:600;color:#ffe6a8;line-height:1.4}
   .wb-card span+span{font-size:clamp(15px,1.6vw,21px);color:#f3dcc6;font-weight:500}
-  .wb-slide .wb-card b{font-size:clamp(40px,4.4vw,76px)}.wb-slide .wb-card span{font-size:clamp(18px,1.8vw,28px)}.wb-slide .wb-card span+span{font-size:clamp(16px,1.5vw,23px)}
+  .wb-slide .wb-card b{font-size:68px}.wb-slide .wb-ct span{font-size:30px}
   .wb-d{margin:0;font-size:clamp(14px,1.4vw,17px);line-height:1.6;color:#f3dcc6}
   .wb-bot{position:relative;margin:0 -44px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 44px;background:linear-gradient(90deg,#ffe7a0,#ffd46e 45%,#f6a94a);color:#2a0410;border-top:3px solid #fff6d8}
   .wb-date{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:12px;background:#2a0410;color:#ffd46e;font-size:clamp(16px,1.7vw,22px);font-weight:700}
   .wb-date svg{width:22px;height:22px}.wb-time{font-size:clamp(15px,1.5vw,20px);font-weight:700}
   .wb-from{flex:1;min-width:220px;text-align:right;font-size:clamp(14px,1.4vw,18px);font-weight:700}
-  .pr-wel{display:flex;align-items:center;justify-content:center;padding:0 70px}
-  .wb-slide{width:min(1500px,100%);margin:0;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-  .wb-slide .wb-h{font-size:clamp(60px,7.4vw,130px)}
+  .pr-wel{position:absolute;inset:14px 70px;width:auto;max-height:none;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}
+  .wb-slide{flex:none;width:1500px;margin:0;box-shadow:0 30px 80px rgba(0,0,0,.55);transform-origin:50% 50%}
+  .wb-slide .wb-h{font-size:130px}.wb-slide .wb-g{font-size:32px}.wb-slide .wb-pill{font-size:17px}.wb-slide .wb-top{font-size:15px}
+  .wb-slide .wb-d{font-size:20px}.wb-slide .wb-date{font-size:24px}.wb-slide .wb-time{font-size:22px}.wb-slide .wb-from{font-size:20px}.wb-slide .wb-org{font-size:24px}
   @media (max-width:760px){
     .wb{padding:18px 18px 0;border-radius:20px}.wb-top{padding:0 18px;font-size:11px}.wb-top i,.wb-top span:last-child{display:none}
     .wb-main{flex-direction:column;gap:14px;padding:16px 0 18px;text-align:center}.wb-emb{flex-basis:auto;width:180px;height:180px}
     .wb-emb .r1{-webkit-mask-image:radial-gradient(circle,transparent 84px,#000 85px,#000 89px,transparent 90px);mask-image:radial-gradient(circle,transparent 84px,#000 85px,#000 89px,transparent 90px)}
     .wb-emb .disk{width:132px;height:132px}.wb-emb .disk img{width:100px;height:100px}
     .wb-row{flex-direction:column;align-items:center;align-self:stretch}.wb-row .wb-card{align-self:stretch}
+    .wb:not(.wb-slide) .wb-card.has-ph{display:flex;flex-direction:column;text-align:center;gap:10px}.wb:not(.wb-slide) .wb-ph,.wb-ph{width:170px}
     .wb-txt{align-items:center}.wb-pill{align-self:center;font-size:12.5px}.wb-g i{display:none}.wb-card{align-self:stretch}
     .wb-c.bl,.wb-c.br{display:none}.wb-bot{margin:0 -18px;padding:14px 18px;justify-content:center}.wb-from{text-align:center}
-    .pr-wel{padding:0 10px}
+    .pr-wel{inset:8px 8px}
   }
+
+  /* ---------- มุมนำเสนอ: เต็มจอแบบ PowerPoint ---------- */
+  .pr-fs{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+  .pres.fs .pr-top,.pres.fs .pr-bot{position:absolute;left:0;right:0;z-index:6;transition:opacity .35s,transform .35s;background:rgba(20,3,10,.82);backdrop-filter:blur(8px)}
+  .pres.fs .pr-top{top:0}.pres.fs .pr-bot{bottom:0}
+  .pres.fs .pr-stage{position:absolute;inset:0;padding:24px 70px}
+  .pres.fs .pr-wel{inset:10px 10px}
+  .pres.fs .pr-slide:not(.pr-wel){width:min(1640px,100%)}
+  .pres.fs.idle{cursor:none}
+  .pres.fs.idle .pr-top{opacity:0;transform:translateY(-100%);pointer-events:none}
+  .pres.fs.idle .pr-bot{opacity:0;transform:translateY(100%);pointer-events:none}
+  .pres.fs.idle .pr-nav{opacity:0;pointer-events:none}
+  .pres.fs .pr-nav{transition:opacity .35s}
   @media print{.side,.appbar,.auth,.demo,footer,.tools,.totop,.scrim{display:none!important}.app{display:block}main{padding:0}.noprint,.pbanner{display:none!important}.qrgrid{grid-template-columns:repeat(3,1fr);gap:10px}.qrc{box-shadow:none;border:1px solid #ccc}body{background:#fff}}
 </style>
 </head>
@@ -1619,15 +1644,15 @@ thFix(document.body);
 /* ---------- ปรับขนาดตัวอักษรอัตโนมัติ: ข้อความสั้นที่ยาวเกินช่อง ย่อให้อยู่บรรทัดเดียว (ไม่ให้คำตกบรรทัด) ---------- */
 const FIT_SEL = [".todo th", ".fit", ".ec-h b", ".tgrp-h b", ".item-h .t", ".ev .nm", ".pbanner .h1", ".shead .h1", ".tile b",
   ".kpi small", ".ich-h b", ".hbr .hl", ".lvs span:first-child", ".ddm b", ".qrc b", ".st-row b", ".is-k small", ".group-h", ".blk-h", ".mhead .ttl", ".gen dt", ".slip b",
-  ".pr-item h2", ".pr-sec h2", ".hcard h2", ".wb-card b", ".wb-card span", ".wb-g span", ".wb-h", ".pr-cover h1 em", ".fbt", ".rp-cover h1", ".yr-new b", ".fbhome b", ".fu-add b"].join(",");
-const FIT_HEAD = ".wb-h,.hcard h2,.pbanner .h1,.shead .h1,.mhead .ttl,.pr-item h2,.pr-sec h2,.pr-cover h1 em,.rp-cover h1";
+  ".pr-item h2", ".pr-sec h2", ".hcard h2", ".wb-ct b", ".wb-ct span", ".wb-org", ".wb-pill", ".wb-g span", ".wb-h", ".pr-cover h1 em", ".fbt", ".rp-cover h1", ".yr-new b", ".fbhome b", ".fu-add b"].join(",");
+const FIT_HEAD = ".wb-h,.wb-ct b,.wb-ct span,.wb-org,.hcard h2,.pbanner .h1,.shead .h1,.mhead .ttl,.pr-item h2,.pr-sec h2,.pr-cover h1 em,.rp-cover h1";
 function fitOne(el, min) {
   el.style.fontSize = ""; el.classList.remove("wrapb"); el.classList.add("nw");
   const w = el.clientWidth, sw = el.scrollWidth;
   if (!w || sw <= w + 1) return;
   const cs = getComputedStyle(el), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
   const base = parseFloat(cs.fontSize), r = (w - pad) / Math.max(1, sw - pad);
-  if (r >= min) { el.style.fontSize = (base * r * 0.96).toFixed(2) + "px"; if (el.scrollWidth > el.clientWidth + 1) el.style.fontSize = (base * r * 0.9).toFixed(2) + "px"; }
+  if (r >= min || el.matches(".wb-org")) {   /* ชื่อหน่วยงานในกรอบชื่อ: บรรทัดเดียวเสมอ */ el.style.fontSize = (base * r * 0.96).toFixed(2) + "px"; if (el.scrollWidth > el.clientWidth + 1) el.style.fontSize = (base * r * 0.9).toFixed(2) + "px"; }
   else {   // ยาวมากจริง ๆ: ขึ้นเป็น 2 บรรทัดแบบสมดุล และย่อขนาดให้พอดี 2 บรรทัด
     el.classList.remove("nw"); el.classList.add("wrapb");
     const r2 = Math.min(1, r * 2 * 0.8);
@@ -1635,7 +1660,7 @@ function fitOne(el, min) {
   }
 }
 function fitAll(root) {
-  (root || document).querySelectorAll(FIT_SEL).forEach(el => fitOne(el, el.matches(FIT_HEAD) ? 0.55 : 0.7));   // หัวข้อย่อได้ถึง 55% ก่อนยอมขึ้นบรรทัดใหม่
+  (root || document).querySelectorAll(FIT_SEL).forEach(el => fitOne(el, el.matches(".wb-ct b,.wb-org,.wb-pill") ? 0.4 : el.matches(FIT_HEAD) ? 0.55 : 0.7));   // หัวข้อย่อได้ถึง 55% ก่อนยอมขึ้นบรรทัดใหม่
 }
 let fitRaf = 0;
 function scheduleFit() { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => fitAll()); }
@@ -3937,8 +3962,18 @@ const WEL = C.welcome === false ? null : Object.assign({
   detail: ["ในโอกาสติดตาม ตรวจสอบ ประเมินผลและนิเทศการศึกษา การบริหาร 4 ด้าน", "และการนำนโยบายทางการศึกษาสู่การปฏิบัติ ครั้งที่ 1 ประจำปีงบประมาณ พ.ศ. 2570"],
   date: "วันพุธที่ 23 ธันวาคม 2569",
   time: "เวลา 08.30 – 11.30 น.",
-  from: "ผู้บริหาร คณะครู บุคลากร และนักเรียน" + (C.schoolName || "")
+  from: "ผู้บริหาร คณะครู บุคลากร และนักเรียน" + (C.schoolName || ""),
+  photo: "sn-photo.jpg"   // รูป ศน. (ไฟล์ใน repo เดียวกัน) ไม่ใช้รูป: photo: ""
 }, C.welcome || {});
+// ย่อป้ายต้อนรับในมุมนำเสนอให้พอดีจอ ไม่ทับแถบบนและปุ่มด้านล่าง
+function fitWelcome() {
+  const wb = document.querySelector(".pr-wel .wb-slide"), box = document.querySelector(".pr-wel");
+  if (!wb || !box) return;
+  wb.style.transform = "";
+  const k = Math.max(0.2, Math.min(1, (box.clientWidth - 20) / wb.offsetWidth, (box.clientHeight - 20) / wb.offsetHeight));
+  wb.style.transform = k < 1 ? `scale(${k.toFixed(3)})` : "";
+}
+window.addEventListener("resize", () => { if (document.querySelector(".pr-wel")) fitWelcome(); });
 // วาด QR Code ของเว็บนี้ลงในป้าย (ใช้ตัวสร้างเดียวกับหน้า QR Code)
 async function wbQR() {
   const boxes = Array.from(document.querySelectorAll(".wb-qrbox")).filter(b => !b.childElementCount);
@@ -3949,6 +3984,7 @@ async function wbQR() {
     boxes.forEach(b => { if (!b.childElementCount) new window.QRCode(b, { text: url, width: 220, height: 220, colorDark: "#2a0410", colorLight: "#ffffff", correctLevel: window.QRCode.CorrectLevel.M }); });
   } catch (e) { boxes.forEach(b => { const q = b.closest(".wb-qr"); if (q) q.hidden = true; }); }
 }
+if (WEL) String(WEL.name || "").split(/\s+/).forEach(w => { if (w.length >= 3) TH_GLOSS.add(w); });   // ไม่ตัดชื่อ-นามสกุลกลางคำ
 function welcomeHTML(slide) {
   if (!WEL) return "";
   const det = [].concat(WEL.detail || []);
@@ -3961,7 +3997,7 @@ function welcomeHTML(slide) {
         <div class="wb-pill">${esc(C.schoolName || "")} · ${esc(C.areaName || "")}</div>
         <h2 class="wb-h">${esc(WEL.title)}</h2>
         <div class="wb-g"><i></i><span>${esc(WEL.group)}</span></div>
-        <div class="wb-row"><div class="wb-card"><i class="k1"></i><i class="k2"></i><b>${esc(WEL.name)}</b><span>${esc(WEL.role)}</span><span>${esc(WEL.org)}</span></div>
+        <div class="wb-row"><div class="wb-card ${WEL.photo ? "has-ph" : ""}"><i class="k1"></i><i class="k2"></i>${WEL.photo ? `<span class="wb-ph"><img src="${esc(WEL.photo)}" alt="${esc(WEL.name)}" onerror="this.closest('.wb-card').classList.remove('has-ph');this.parentNode.remove()"></span>` : ""}<div class="wb-ct"><b>${esc(WEL.name)}</b><span>${esc(WEL.role)}</span><span class="wb-org">${esc(WEL.org)}</span></div></div>
           ${WEL.qr === false ? "" : `<div class="wb-qr"><span class="wb-qrbox" role="img" aria-label="QR Code เว็บนำเสนอหลักฐาน"></span><small>สแกนดูหลักฐาน<br>ออนไลน์</small></div>`}</div>
         ${det.length ? `<p class="wb-d">${det.map(esc).join("<br>")}</p>` : ""}
       </div>
@@ -4045,6 +4081,7 @@ function openPresent(startId) {
 }
 function closePresent(fromRoute) {
   if (!PRES.open) return;
+  if (PRES.el) PRES.el.classList.remove("fs", "idle"); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
   PRES.open = false; clearInterval(PRES.timer); clearInterval(PRES.clk); PRES.pgen = (PRES.pgen || 0) + 1; PRES.auto = false;
   document.removeEventListener("keydown", presKey, true);
   if (PRES.el) PRES.el.remove(); PRES.el = null;
@@ -4059,12 +4096,38 @@ function presKey(ev) {
   else if (["ArrowLeft", "PageUp"].includes(k)) { ev.preventDefault(); presGo(PRES.i - 1); }
   else if (k === "Home") presGo(0);
   else if (k === "End") presGo(PRES.slides.length - 1);
-  else if (k === "Escape") { ev.preventDefault(); ev.stopPropagation(); closePresent(); }
+  else if (k === "Escape") { ev.preventDefault(); ev.stopPropagation(); if (PRES.el && PRES.el.classList.contains("fs")) presFull(); else closePresent(); }
   else if (k === "f" || k === "F") presFull();
   else if ((k === "n" || k === "N") && realStaff()) { PRES.notes = !PRES.notes; presDraw(); }
 }
 function presGo(i) { PRES.i = Math.max(0, Math.min(PRES.slides.length - 1, i)); presDraw(); }
-function presFull() { try { if (document.fullscreenElement) document.exitFullscreen(); else PRES.el.requestFullscreen(); } catch (e) {} }
+// เต็มจอแบบ PowerPoint: ซ่อนแถบบน/ล่าง เหลือแต่สไลด์ ขยับเมาส์หรือแตะจอเพื่อให้ปุ่มกลับมา
+function presFull() {
+  const el = PRES.el; if (!el) return;
+  const on = !(document.fullscreenElement || el.classList.contains("fs"));
+  try {
+    if (!on) { if (document.fullscreenElement) document.exitFullscreen(); presFsSet(false); return; }
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => presFsSet(true)); else presFsSet(true);
+    presFsSet(true);
+  } catch (e) { presFsSet(on); }
+}
+function presFsSet(on) {
+  const el = PRES.el; if (!el) return;
+  el.classList.toggle("fs", on);
+  clearTimeout(PRES.idleT);
+  if (on) { el.classList.remove("idle"); presWake(); toast("โหมดนำเสนอเต็มจอ · กด Esc หรือ F เพื่อออก · ขยับเมาส์เพื่อแสดงปุ่ม", 3500); }
+  else el.classList.remove("idle");
+  const b = $("#prFull"); if (b) b.textContent = on ? "⤢ ออกจากเต็มจอ" : "⛶ เต็มจอ";
+  setTimeout(fitWelcome, 60); setTimeout(fitWelcome, 400);
+}
+function presWake() {
+  const el = PRES.el; if (!el || !el.classList.contains("fs")) return;
+  el.classList.remove("idle"); clearTimeout(PRES.idleT);
+  PRES.idleT = setTimeout(() => { if (PRES.el && PRES.el.classList.contains("fs") && !PRES.el.querySelector(".pr-top:hover,.pr-bot:hover")) PRES.el.classList.add("idle"); }, 2500);
+}
+document.addEventListener("fullscreenchange", () => { if (PRES.el) presFsSet(!!document.fullscreenElement && document.fullscreenElement === PRES.el); });
+document.addEventListener("mousemove", () => { if (PRES.open) presWake(); }, { passive: true });
+document.addEventListener("touchstart", () => { if (PRES.open) presWake(); }, { passive: true });
 function presAuto(on) {
   PRES.auto = on; clearInterval(PRES.timer);
   if (on) PRES.timer = setInterval(() => { if (PRES.i >= PRES.slides.length - 1) presAuto(false); else presGo(PRES.i + 1); }, 9000);
@@ -4108,7 +4171,7 @@ function presDraw() {
   const pnote = S.t === "ev" && realStaff() ? ((state.track[S.id] || {}).pnote || "") : "";
   el.setAttribute("style", accStyle(secId));
   let body = "";
-  if (S.t === "welcome") { body = `<div class="pr-slide pr-wel">${welcomeHTML(true)}</div>`; setTimeout(wbQR, 0); }
+  if (S.t === "welcome") { body = `<div class="pr-slide pr-wel">${welcomeHTML(true)}</div>`; setTimeout(wbQR, 0); [0, 120, 600, 1500].forEach(t => setTimeout(fitWelcome, t)); }
   else if (S.t === "cover") {
     const nF = Object.keys(EV).reduce((a, id) => a + files(id).length + links(id).length, 0);
     body = `<div class="pr-slide pr-cover">${C.logoUrl ? `<img src="${esc(C.logoUrl)}" alt="">` : ""}
@@ -4142,16 +4205,16 @@ function presDraw() {
   const jumps = SECTIONS.map(sec => { const k = PRES.slides.findIndex(x => x.t === "sec" && x.sec.id === sec.id); const on = !isCov && S.sec.id === sec.id;
     return `<button data-jump="${k}" class="${on ? "on" : ""}">${esc(presShort[sec.id] || sec.short)}</button>`; }).join("");
   el.innerHTML = `<div class="pr-top">${C.logoUrl ? `<img src="${esc(C.logoUrl)}" alt="">` : ""}<div class="t"><b>${esc(C.schoolName || "")}</b><small>มุมนำเสนอ · ${S.t === "welcome" ? "ยินดีต้อนรับ" : S.t === "cover" ? "หน้าปก" : esc(NAVN[S.sec.id] || S.sec.short)}</small></div>
-      <div class="pr-jump">${jumps}</div><div class="pr-clock" id="prClock" title="กดเพื่อเริ่มจับเวลาใหม่">${presClockText()}</div><button class="pr-x" id="prX" title="ปิด (Esc)">×</button></div>
+      <div class="pr-jump">${jumps}</div><div class="pr-clock" id="prClock" title="กดเพื่อเริ่มจับเวลาใหม่">${presClockText()}</div><button class="pr-fs" id="prFs" title="เต็มจอ (F)" aria-label="เต็มจอ">⛶</button><button class="pr-x" id="prX" title="ปิด (Esc)">×</button></div>
     <div class="pr-stage">${body}${pnote ? `<div class="pr-note ${PRES.notes ? "" : "off"}"><b>📝 โน้ตผู้นำเสนอ</b><div>${esc(pnote)}</div></div>` : ""}<button class="pr-nav l" id="prL" aria-label="ก่อนหน้า">‹</button><button class="pr-nav r" id="prR" aria-label="ถัดไป">›</button></div>
     <div class="pr-bot"><button id="prPrev">‹ ก่อนหน้า</button><div class="pr-prog"><i style="width:${((PRES.i + 1) / n * 100).toFixed(1)}%"></i></div><span class="pr-cnt">${PRES.i + 1} / ${n}</span>
       <button id="prNext" class="gold">ถัดไป ›</button><button id="prAuto" class="hide-m">${PRES.auto ? "⏸ หยุดเล่นอัตโนมัติ" : "▶ เล่นอัตโนมัติ"}</button>
-      <button id="prOnly" class="hide-m">${PRES.only ? "☑" : "☐"} เฉพาะที่มีหลักฐาน</button><button id="prFull" class="hide-m">⛶ เต็มจอ</button>${pnote ? `<button id="prNote">${PRES.notes ? "📝 ซ่อนโน้ต" : "📝 โน้ต"} (N)</button>` : ""}<span class="pr-pre hide-m" id="prPre">${presPreText()}</span></div>`;
+      <button id="prOnly" class="hide-m">${PRES.only ? "☑" : "☐"} เฉพาะที่มีหลักฐาน</button><button id="prFull" class="hide-m">${PRES.el && PRES.el.classList.contains("fs") ? "⤢ ออกจากเต็มจอ" : "⛶ เต็มจอ"}</button>${pnote ? `<button id="prNote">${PRES.notes ? "📝 ซ่อนโน้ต" : "📝 โน้ต"} (N)</button>` : ""}<span class="pr-pre hide-m" id="prPre">${presPreText()}</span></div>`;
   $("#prX").onclick = () => closePresent();
   $("#prPrev").onclick = $("#prL").onclick = () => presGo(PRES.i - 1);
   $("#prNext").onclick = $("#prR").onclick = () => presGo(PRES.i + 1);
   $("#prAuto").onclick = () => presAuto(!PRES.auto);
-  $("#prFull").onclick = presFull;
+  $("#prFull").onclick = presFull; $("#prFs").onclick = presFull;
   if ($("#prNote")) $("#prNote").onclick = () => { PRES.notes = !PRES.notes; presDraw(); };
   $("#prClock").onclick = () => { PRES.t0 = Date.now(); presTick(); toast("เริ่มจับเวลาใหม่"); };
   $("#prOnly").onclick = () => { const cur = PRES.slides[PRES.i]; PRES.only = !PRES.only; PRES.slides = presSlides();
