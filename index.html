@@ -646,6 +646,12 @@
   .pr-big img{width:100%;height:100%;object-fit:contain;background:#0b0205}
   .pr-big .ph{text-align:center;color:rgba(255,255,255,.8);font-size:17px;cursor:default}
   .pr-big .ph b{display:block;font-size:48px;color:rgba(255,255,255,.25);line-height:1}
+  .pr-doc{position:relative;aspect-ratio:16/10;background:#fff;overflow:auto;max-height:none}
+  .pr-doc iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+  .pr-doc>img{width:100%;height:100%;object-fit:contain;background:#0b0205}
+  .pr-doc.dfb{max-height:none;background:#f6f3f2}
+  .pr-doc-o{position:absolute;right:10px;bottom:10px;background:rgba(30,5,10,.82);color:#fff;font:600 12.5px/1 inherit;padding:8px 11px;border-radius:9px;text-decoration:none}
+  .pr-docs button.on{background:#ffd46e;color:#3d0710;border-color:#ffd46e}
   .pr-strip{display:flex;gap:8px;padding:10px;overflow-x:auto;background:rgba(0,0,0,.25)}
   .pr-strip img{width:84px;height:56px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.6;border:2px solid transparent;flex:none}
   .pr-strip img.on{opacity:1;border-color:#ffd46e}
@@ -922,6 +928,32 @@
   .lk-emb img{padding:9px;object-fit:contain;box-sizing:border-box}
   .side .emblem img{padding:8px;width:54px;height:54px;object-fit:contain;box-sizing:border-box}
   @media (max-width:760px){.pr-cover img{padding:14px}}
+  /* ---------- ตัวเปิดโฟลเดอร์ Google Drive ในระบบ ---------- */
+  .dfb{height:auto;min-height:220px;max-height:520px;overflow:auto;background:#f6f3f2;padding:0}
+  .dfb-full{flex:1;max-height:none;background:#fff;border-radius:0 0 16px 16px}
+  .dfb-load,.dfb-empty{padding:40px;text-align:center;color:var(--muted)}
+  .dfb-ifr{display:block;width:100%;height:440px;border:0}
+  .dfb-tip{padding:8px 14px;font-size:12.5px;color:#7a4f06;background:#fff6df}
+  .dfb-bar{position:sticky;top:0;z-index:2;display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:rgba(255,255,255,.96);border-bottom:1px solid #eee}
+  .dfb-bar button{border:0;background:none;font:600 14px/1.3 inherit;color:#9b1c3a;cursor:pointer;padding:3px 6px;border-radius:7px}
+  .dfb-bar button:hover{background:#f7e8eb}.dfb-bar button.on{color:#2b0a10;cursor:default;background:none}.dfb-bar span{color:#bbb}
+  .dfb-bar small{margin-left:auto;color:var(--muted);font-size:12.5px}
+  .dfb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:14px}
+  .dfb-it{display:flex;flex-direction:column;gap:6px;border:1px solid #ece4e2;background:#fff;border-radius:14px;padding:8px;cursor:pointer;text-align:left;font:inherit;transition:transform .15s,box-shadow .15s}
+  .dfb-it:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(60,10,20,.45)}
+  .dfb-it .th{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#f1ecea}
+  .dfb-it .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.dfb-it .th i{font-style:normal;font-size:30px}
+  .dfb-it.fd{flex-direction:row;align-items:center;background:linear-gradient(135deg,#fff,#fff6e6)}.dfb-it .fi{font-size:30px}
+  .dfb-it b{font-size:13.5px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+  .dfb-it.fd b{font-size:13px}.dfb-it.fd .fi{font-size:24px}
+  .dfb-it small{font-size:11.5px;color:var(--muted)}.dfb-it.fd small{display:none}
+  .lc-shot,.lc-img{position:relative;display:block;width:100%;border:0;padding:0;cursor:pointer;background:#f1ecea;max-height:460px;overflow:hidden}
+  .lc-shot img,.lc-img img{display:block;width:100%;height:auto;max-height:460px;object-fit:cover;object-position:top}
+  .lc-img img{object-fit:contain;background:#222}
+  .lc-shot{min-height:180px}.lc-shot span{position:absolute;left:12px;bottom:12px;background:rgba(30,5,10,.78);color:#fff;font:600 13px/1 inherit;padding:8px 12px;border-radius:10px}
+  .lc-shot.noimg{min-height:90px}.lc-shot.noimg img{display:none}.lc-shot.noimg span{position:static;display:inline-block;margin:28px}
+  .dv-o{position:static;width:40px;height:40px;font-size:20px;flex:none;margin-left:auto;text-decoration:none;display:grid;place-items:center}
+  @media (max-width:760px){.dfb-grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}.dfb{max-height:420px}}
   @media print{.side,.appbar,.auth,.demo,footer,.tools,.totop,.scrim{display:none!important}.app{display:block}main{padding:0}.noprint,.pbanner{display:none!important}.qrgrid{grid-template-columns:repeat(3,1fr);gap:10px}.qrc{box-shadow:none;border:1px solid #ccc}body{background:#fff}}
 </style>
 </head>
@@ -1000,6 +1032,7 @@ async function driveCall(payload) {
 // ที่อยู่ภาพ/เอกสารเต็ม (Drive หรือ Firestore)
 async function fullSrc(f) {
   if (f.drive) return f.kind === "image" ? driveImg(f.drive) : drivePdf(f.drive);
+  if (f.url) return f.url;
   const b64 = await loadB64(f);
   return f.kind === "image" ? `data:${f.mime};base64,${b64}` : URL.createObjectURL(b64ToBlob(b64, f.mime));
 }
@@ -1074,7 +1107,15 @@ const isViewer = () => state.role === "viewer";
 const canView = () => ["admin", "member", "viewer"].includes(state.role);
 const mailKey = e => String(e || "").trim().toLowerCase();
 const files = id => evd(id).files || [];
-const links = id => evd(id).links || [];
+// ลิงก์เดียวกันที่เขียนต่างกัน (เช่น ?usp=sharing / ?usp=drivesdk) นับเป็นลิงก์เดียว
+function linkKey(u) {
+  u = String(u || "").trim();
+  const g = u.match(/drive\.google\.com\/.*?(?:\/d\/|[?&]id=|folders\/)([\w-]{20,})/) || u.match(/docs\.google\.com\/[a-z]+\/d\/([\w-]{20,})/);
+  if (g) return "gd:" + g[1];
+  return u.replace(/^https?:\/\/(www\.)?/i, "").replace(/[?&](usp|utm_[a-z]+|fbclid)=[^&#]*/gi, "").replace(/[?&]$/, "").replace(/\/+$/, "").toLowerCase();
+}
+const rawLinks = id => evd(id).links || [];
+const links = id => { const seen = new Set(); return rawLinks(id).filter(l => { const k = linkKey(l.url); if (seen.has(k)) return false; seen.add(k); return true; }); };
 const hasContent = id => files(id).length > 0 || links(id).length > 0;
 const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
 const thDate = iso => {
@@ -2475,13 +2516,13 @@ function parseSheetBook(wb) {
       if (cX >= 0 && urls.length) parseSendTo(cellStr(r[cX])).forEach(id => {
         if (tg.some(([x]) => x === id)) return;
         const p = get(id); p.rows++;
-        urls.forEach(u => { u = u.replace(/[)\].]+$/, ""); if (!p.links.some(l => l.url === u)) p.links.push({ title: name, url: u }); });
+        urls.forEach(u => { u = u.replace(/[)\].]+$/, ""); if (!p.links.some(l => linkKey(l.url) === linkKey(u))) p.links.push({ title: name, url: u }); });
       });
       tg.forEach(([id, sub]) => {
         const p = get(id); p.rows++;
         if (st) p.st.push(st);
         if (sub && STATUS.some(x => x.k === st)) p.sub[sub] = st;
-        urls.forEach(u => { u = u.replace(/[)\].]+$/, ""); if (!p.links.some(l => l.url === u)) p.links.push({ title: name, url: u }); });
+        urls.forEach(u => { u = u.replace(/[)\].]+$/, ""); if (!p.links.some(l => linkKey(l.url) === linkKey(u))) p.links.push({ title: name, url: u }); });
         if (ow && !p.owners.includes(ow)) p.owners.push(ow);
         if (du) p.dues.push(du);
         if (nt) p.notes.push(`${name}: ${nt}`);
@@ -2530,11 +2571,11 @@ async function startImport() {
           patch.updatedAt = Date.now(); patch.updatedBy = "นำเข้าจากชีต";
           await store.saveEvidence(p.id, patch);
           state.ev[p.id] = Object.assign({}, state.ev[p.id], patch);
-          const have = new Set(links(p.id).map(l => l.url));
+          const have = new Set(links(p.id).map(l => linkKey(l.url)));
           for (const l of p.links) {
-            if (have.has(l.url)) continue;
+            if (have.has(linkKey(l.url))) continue;
             const item = { title: l.title, url: l.url, at: Date.now(), by: "นำเข้าจากชีต" };
-            await store.arrayAdd(p.id, "links", item, {}); have.add(l.url); addL++;
+            await store.arrayAdd(p.id, "links", item, {}); have.add(linkKey(l.url)); addL++;
             state.ev[p.id] = Object.assign({}, state.ev[p.id], { links: links(p.id).concat([item]) });
           }
           if (over || !tr.owner || tr.src === "sheet") {
@@ -3041,14 +3082,19 @@ function renderModal() {
   if (ls.length) {
     h += `<div class="blk"><div class="blk-h">เอกสารและลิงก์ <span class="muted" style="font-weight:400;font-size:13px">ดูได้ในหน้านี้เลย · กด "เต็มจอ" เพื่อขยาย</span></div>
       ${ls.map((l, i) => {
-        const emb = embedUrl(l.url), kind = linkKind(l.url);
+        const kind = linkKind(l.url), fold = isFolderUrl(l.url) && DRV.ok !== false, imgU = kind === "รูปภาพ";
+        const emb = fold || imgU ? "" : embedUrl(l.url), web = !fold && !imgU && !emb;
+        const ic = /YouTube/.test(kind) ? "▶" : /โฟลเดอร์/.test(kind) ? "📁" : imgU ? "🖼" : /Excel|Sheets/.test(kind) ? "📊" : /PowerPoint|Slides|Canva/.test(kind) ? "📽" : web ? "🌐" : "📄";
         return `<div class="lcard">
-          <div class="lc-h"><span class="lc-ic">${/YouTube/.test(kind) ? "▶" : /โฟลเดอร์/.test(kind) ? "📁" : "📄"}</span>
-            <div class="nm"><b>${esc(l.title || l.url)}</b><small>${esc(kind)}</small></div>
-            ${emb ? `<button class="btn sm" data-full="${i}">⛶ เต็มจอ</button>` : `<button class="btn sm" data-try="${i}">ลองเปิดในระบบ</button>`}
+          <div class="lc-h"><span class="lc-ic">${ic}</span>
+            <div class="nm"><b>${esc(l.title || l.url)}</b><small>${esc(kind)}${web ? ` · ${esc(String(l.url).replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}` : ""}</small></div>
+            ${fold ? `<button class="btn sm" data-fview="${i}">⛶ เต็มจอ</button>` : emb ? `<button class="btn sm" data-full="${i}">⛶ เต็มจอ</button>` : `<button class="btn sm" data-try="${i}">⛶ เปิดในระบบ</button>`}
             <a class="btn sm" href="${esc(l.url)}" target="_blank" rel="noopener">เปิดต้นฉบับ</a>
             ${ed ? `<button class="btn sm danger" data-dl="${i}">ลบ</button>` : ""}</div>
-          ${emb ? `<iframe class="lc-f ${/YouTube/.test(kind) ? "vid" : ""}" src="${esc(emb)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(l.title || "")}"></iframe>` : ""}
+          ${fold ? `<div class="lc-f dfb" data-fold="${i}"></div>`
+            : emb ? `<iframe class="lc-f ${/YouTube/.test(kind) ? "vid" : ""}" src="${esc(emb)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(l.title || "")}"></iframe>`
+            : imgU ? `<button class="lc-img" data-try="${i}"><img src="${esc(l.url)}" alt="" loading="lazy"></button>`
+            : `<button class="lc-shot" data-try="${i}"><img data-shot="${esc(l.url)}" src="${esc(webShot(l.url))}" alt="" loading="lazy"><span>ภาพหน้าเว็บไซต์ · กดเพื่อเปิดในระบบ</span></button>`}
         </div>`;
       }).join("")}</div>`;
   }
@@ -3105,7 +3151,10 @@ function renderModal() {
   m.querySelectorAll("[data-view]").forEach(b => b.onclick = () => togglePdf(pdfs.find(f => f.id === b.dataset.view)));
   m.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => openPdfTab(pdfs.find(f => f.id === b.dataset.tab)));
   m.querySelectorAll("[data-full]").forEach(b => b.onclick = () => { const l = ls[+b.dataset.full]; openViewer(l.title || l.url, embedUrl(l.url), linkKind(l.url)); });
-  m.querySelectorAll("[data-try]").forEach(b => b.onclick = () => { const l = ls[+b.dataset.try]; openViewer(l.title || l.url, l.url, "บางเว็บไซต์ไม่อนุญาตให้แสดงในระบบอื่น ถ้าหน้าว่าง ให้กด เปิดต้นฉบับ"); });
+  m.querySelectorAll("[data-try]").forEach(b => b.onclick = () => openLinkInSystem(ls[+b.dataset.try]));
+  m.querySelectorAll("[data-fview]").forEach(b => b.onclick = () => { const l = ls[+b.dataset.fview]; openFolderViewer(l.title || "โฟลเดอร์", l.url); });
+  m.querySelectorAll("[data-fold]").forEach(box => { const l = ls[+box.dataset.fold]; folderBrowse(box, id + "|" + l.url, driveId(l.url), l.title || "โฟลเดอร์"); });
+  bindWebShots(m);
 
   if (ed) {
     m.querySelectorAll("[data-st]").forEach(b => b.onclick = () => setStatus(id, b.dataset.st));
@@ -3148,6 +3197,122 @@ function renderModal() {
   }
 }
 
+/* =====================================================================
+   Google Drive ในระบบ: เปิดโฟลเดอร์ ดูรูป ดูไฟล์ ได้ในหน้าเว็บเลย ไม่ต้องออกไปอีกเว็บ
+   ต้องเปิด "Google Drive API" ในโปรเจกต์ Google Cloud เดียวกับ Firebase (ดู README)
+   ถ้ายังไม่เปิด ระบบใช้มุมมองโฟลเดอร์ของ Google แทน (กดโฟลเดอร์ย่อยแล้วจะเปิดแท็บใหม่)
+   ===================================================================== */
+const DRV_KEY = C.driveApiKey || (C.firebase && C.firebase.apiKey) || "";
+const DRV = { ok: DRV_KEY ? null : false, cache: {}, meta: {}, path: {}, ev: {} };
+const driveId = u => (String(u || "").match(/(?:\/d\/|[?&]id=|folders\/)([\w-]{20,})/) || [])[1] || "";
+const isFolderUrl = u => /drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/[\w-]{20,}/.test(String(u || ""));
+const isDriveFileUrl = u => /drive\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|open\?id=|uc\?)/.test(String(u || ""));
+const driveThumbUrl = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w || 400}`;
+const dIsFolder = f => f.mimeType === "application/vnd.google-apps.folder";
+const dIsImg = f => /^image\//.test(f.mimeType || "");
+const dKind = f => dIsFolder(f) ? "โฟลเดอร์" : dIsImg(f) ? "รูปภาพ" : /^video\//.test(f.mimeType) ? "วิดีโอ" : /pdf/.test(f.mimeType) ? "PDF"
+  : /document|word/.test(f.mimeType) ? "เอกสาร Word/Docs" : /spreadsheet|excel/.test(f.mimeType) ? "ตาราง Excel/Sheets"
+  : /presentation|powerpoint/.test(f.mimeType) ? "สไลด์ PowerPoint/Slides" : "ไฟล์";
+const dIcon = f => dIsFolder(f) ? "📁" : dIsImg(f) ? "🖼" : /^video\//.test(f.mimeType) ? "🎬" : /pdf/.test(f.mimeType) ? "📄"
+  : /spreadsheet|excel/.test(f.mimeType) ? "📊" : /presentation|powerpoint/.test(f.mimeType) ? "📽" : "📃";
+const asImgFile = f => ({ kind: "image", drive: f.id, name: f.name, thumb: `https://lh3.googleusercontent.com/d/${f.id}=w400` });
+async function driveApi(path) {
+  if (DRV.ok === false) throw new Error("no-api");
+  const r = await fetch(`https://www.googleapis.com/drive/v3/${path}${path.includes("?") ? "&" : "?"}supportsAllDrives=true&key=${encodeURIComponent(DRV_KEY)}`,
+    { referrerPolicy: "strict-origin-when-cross-origin" });
+  if (!r.ok) {
+    if (r.status === 403 || r.status === 400) { const t = await r.text(); if (/accessNotConfigured|SERVICE_DISABLED|API_KEY|not been used|blocked|keyInvalid/i.test(t)) DRV.ok = false; }
+    throw new Error("http-" + r.status);
+  }
+  DRV.ok = true;
+  return r.json();
+}
+async function driveList(fid) {
+  if (DRV.cache[fid]) return DRV.cache[fid];
+  const q = encodeURIComponent(`'${fid}' in parents and trashed=false`), out = [];
+  let pt = "";
+  do {
+    const j = await driveApi(`files?q=${q}&pageSize=300&orderBy=folder,name_natural&includeItemsFromAllDrives=true&fields=nextPageToken,files(id,name,mimeType)${pt ? "&pageToken=" + pt : ""}`);
+    out.push(...(j.files || [])); pt = j.nextPageToken || "";
+  } while (pt && out.length < 1200);
+  return (DRV.cache[fid] = out);
+}
+async function driveMeta(id) { return DRV.meta[id] || (DRV.meta[id] = await driveApi(`files/${id}?fields=id,name,mimeType`)); }
+function openDriveFile(f, siblings) {
+  if (dIsImg(f)) { const imgs = (siblings || [f]).filter(dIsImg); openLightbox(imgs.map(asImgFile), Math.max(0, imgs.findIndex(x => x.id === f.id))); return; }
+  openViewer(f.name, `https://drive.google.com/file/d/${f.id}/preview`, dKind(f) + " · Google Drive");
+}
+// วาดตัวเปิดโฟลเดอร์ลงในกล่อง box (กดโฟลเดอร์ย่อย = เปิดต่อในกล่องเดิม)
+async function folderBrowse(box, key, rootId, rootName) {
+  const path = DRV.path[key] || (DRV.path[key] = [{ id: rootId, name: rootName || "โฟลเดอร์" }]);
+  const cur = path[path.length - 1];
+  if (!DRV.cache[cur.id]) box.innerHTML = `<div class="dfb-load">กำลังเปิดโฟลเดอร์…</div>`;
+  let list;
+  try { list = await driveList(cur.id); }
+  catch (e) {
+    box.innerHTML = `<iframe class="dfb-ifr" src="https://drive.google.com/embeddedfolderview?id=${esc(cur.id)}#grid" loading="lazy" title="${esc(cur.name)}"></iframe>
+      ${isAdmin() && DRV.ok === false ? `<div class="dfb-tip">ผู้ดูแล: เปิด Google Drive API ในโปรเจกต์ Firebase เพื่อให้กดโฟลเดอร์ย่อย/ดูรูปได้ในระบบเลย (ดู README)</div>` : ""}
+      ${DRV.ok === true ? `<div class="dfb-tip">เปิดโฟลเดอร์นี้ในระบบไม่ได้ ตรวจว่าแชร์เป็น "ทุกคนที่มีลิงก์ดูได้"</div>` : ""}`;
+    return;
+  }
+  const imgs = list.filter(dIsImg);
+  box.innerHTML = `<div class="dfb-bar">${path.map((p, i) => `<button data-crumb="${i}" class="${i === path.length - 1 ? "on" : ""}">${i ? "" : "📁 "}${esc(p.name)}</button>`).join("<span>›</span>")}
+      <small>${list.filter(dIsFolder).length ? list.filter(dIsFolder).length + " โฟลเดอร์ · " : ""}${list.length - list.filter(dIsFolder).length} ไฟล์${imgs.length ? ` (รูป ${imgs.length})` : ""}</small></div>
+    <div class="dfb-grid">${list.map((f, i) => `<button class="dfb-it ${dIsFolder(f) ? "fd" : ""}" data-di="${i}" title="${esc(f.name)}">
+        ${dIsFolder(f) ? `<span class="fi">📁</span>` : `<span class="th"><img loading="lazy" src="${dIsImg(f) ? `https://lh3.googleusercontent.com/d/${f.id}=w400` : driveThumbUrl(f.id, 400)}" alt=""><i>${dIcon(f)}</i></span>`}
+        <b data-nofix>${esc(f.name)}</b><small>${esc(dKind(f))}</small></button>`).join("") || `<div class="dfb-empty">โฟลเดอร์ว่าง</div>`}</div>`;
+  box.querySelectorAll(".th img").forEach(im => im.onerror = () => { im.remove(); });
+  box.querySelectorAll("[data-crumb]").forEach(b => b.onclick = () => { path.length = +b.dataset.crumb + 1; folderBrowse(box, key, rootId, rootName); });
+  box.querySelectorAll("[data-di]").forEach(b => b.onclick = () => {
+    const f = list[+b.dataset.di];
+    if (dIsFolder(f)) { path.push({ id: f.id, name: f.name }); folderBrowse(box, key, rootId, rootName); box.scrollTop = 0; }
+    else openDriveFile(f, list);
+  });
+}
+function openFolderViewer(title, url) {
+  const box = $("#lightbox");
+  box.innerHTML = `<div class="dv"><div class="dv-h"><div><b>${esc(title)}</b><small>โฟลเดอร์ Google Drive</small></div>
+      <a class="lb-btn dv-o" href="${esc(url)}" target="_blank" rel="noopener" title="เปิดต้นฉบับ">↗</a><button class="lb-btn dv-x" id="dvX" aria-label="ปิด">×</button></div>
+    <div class="dfb dfb-full" id="dvFold"></div></div>`;
+  box.hidden = false;
+  $("#dvX").onclick = closeLightbox;
+  folderBrowse($("#dvFold"), "full:" + url, driveId(url), title);
+}
+// เปิดลิงก์ในระบบ (ใช้ทั้งหน้าหลักฐานและมุมนำเสนอ)
+function openLinkInSystem(l) {
+  const u = l.url, t = l.title || u;
+  if (isFolderUrl(u)) return openFolderViewer(t, u);
+  const img = /\.(jpe?g|png|gif|webp|bmp|svg)(\?.*)?$/i.test(u);
+  if (img) return openLightbox([{ kind: "image", name: t, thumb: u, url: u }], 0);
+  const emb = embedUrl(u);
+  openViewer(t, emb || u, emb ? linkKind(u) : "เว็บไซต์ · บางเว็บไม่อนุญาตให้เปิดซ้อนในระบบ ถ้าหน้าว่างให้กด ↗ เปิดต้นฉบับ", emb ? "" : u);
+}
+// ภาพหน้าเว็บ (ภาพหน้าจอ) สำหรับลิงก์เว็บไซต์ทั่วไป
+const webShot = (u, r) => `https://s0.wp.com/mshots/v1/${encodeURIComponent(u)}?w=1280&h=800${r ? "&r=" + r : ""}`;
+function bindWebShots(root) {
+  root.querySelectorAll("img[data-shot]").forEach(im => {
+    let n = 0;
+    im.onload = () => { if (im.naturalWidth <= 400 && n < 6) { n++; setTimeout(() => { im.src = webShot(im.dataset.shot, n); }, 3500); } else im.classList.add("ok"); };
+    im.onerror = () => { const p = im.closest(".lc-shot"); if (p) p.classList.add("noimg"); };
+  });
+}
+// รูปจากลิงก์ Google Drive ของประเด็น (โฟลเดอร์ + ไฟล์เดี่ยว) สำหรับมุมนำเสนอ
+async function driveImagesOf(id) {
+  if (DRV.ev[id]) return DRV.ev[id];
+  const out = [];
+  for (const l of links(id)) {
+    try {
+      if (isFolderUrl(l.url)) {
+        const list = await driveList(driveId(l.url));
+        out.push(...list.filter(dIsImg));
+        for (const sub of list.filter(dIsFolder).slice(0, 6)) { if (out.length >= 40) break; try { out.push(...(await driveList(sub.id)).filter(dIsImg)); } catch (e) {} }
+      } else if (isDriveFileUrl(l.url)) { const m = await driveMeta(driveId(l.url)); if (dIsImg(m)) out.push(m); }
+    } catch (e) { if (DRV.ok === false) break; }
+    if (out.length >= 40) break;
+  }
+  return (DRV.ev[id] = out.slice(0, 40).map(asImgFile));
+}
+
 function embedUrl(u) {
   u = String(u || "");
   let m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);
@@ -3162,7 +3327,8 @@ function embedUrl(u) {
   m = u.match(/canva\.com\/design\/([\w-]+)\/([\w-]+)/);
   if (m) return `https://www.canva.com/design/${m[1]}/${m[2]}/view?embed`;
   m = u.match(/^https?:\/\/[^?#]+\.(pdf|docx?|xlsx?|pptx?)(\?.*)?$/i);
-  if (m) return `https://docs.google.com/viewer?url=${encodeURIComponent(u)}&embedded=true`;
+  if (m) return m[1].toLowerCase() === "pdf" ? `https://docs.google.com/viewer?url=${encodeURIComponent(u)}&embedded=true`
+    : `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(u)}`;   // Word / Excel / PowerPoint
   return "";
 }
 function linkKind(u) {
@@ -3176,13 +3342,20 @@ function linkKind(u) {
   if (/drive\.google\.com/.test(u)) return "ไฟล์ Google Drive";
   if (/canva\.com/.test(u)) return "Canva";
   if (/\.pdf(\?|$)/i.test(u)) return "เอกสาร PDF";
+  if (/\.(jpe?g|png|gif|webp|bmp|svg)(\?|$)/i.test(u)) return "รูปภาพ";
+  if (/\.docx?(\?|$)/i.test(u)) return "เอกสาร Word";
+  if (/\.xlsx?(\?|$)/i.test(u)) return "ตาราง Excel";
+  if (/\.pptx?(\?|$)/i.test(u)) return "สไลด์ PowerPoint";
+  if (/sites\.google\.com/.test(u)) return "เว็บไซต์ Google Sites";
+  if (/facebook\.com|fb\.watch/.test(u)) return "Facebook";
+  if (/tiktok\.com/.test(u)) return "TikTok";
   return "เว็บไซต์";
 }
 // ตัวดูเอกสารเต็มจอภายในระบบ
-function openViewer(title, src, kind) {
+function openViewer(title, src, kind, orig) {
   const box = $("#lightbox");
   box.innerHTML = `<div class="dv"><div class="dv-h"><div><b>${esc(title)}</b><small>${esc(kind || "")}</small></div>
-      <button class="lb-btn dv-x" id="dvX" aria-label="ปิด">×</button></div>
+      ${orig ? `<a class="lb-btn dv-o" href="${esc(orig)}" target="_blank" rel="noopener" title="เปิดต้นฉบับ">↗</a>` : ""}<button class="lb-btn dv-x" id="dvX" aria-label="ปิด">×</button></div>
     <iframe class="dv-f" src="${esc(src)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(title)}"></iframe></div>`;
   box.hidden = false;
   $("#dvX").onclick = closeLightbox;
@@ -3316,7 +3489,7 @@ async function markAndSpread(id, field, item, sh) {
     if (!cur.status) patch.status = "มี";
     try {
       if (x === id) { await store.saveEvidence(x, patch); state.ev[x] = Object.assign({}, state.ev[x], patch); continue; }
-      const has = (cur[field] || []).some(o => field === "files" ? o.id === item.id : o.url === item.url);
+      const has = (cur[field] || []).some(o => field === "files" ? o.id === item.id : linkKey(o.url) === linkKey(item.url));
       if (has) { await store.saveEvidence(x, patch); state.ev[x] = Object.assign({}, state.ev[x], patch); continue; }
       await store.arrayAdd(x, field, item, patch);
       state.ev[x] = Object.assign({}, state.ev[x], patch, { [field]: (cur[field] || []).concat([item]) });
@@ -3393,6 +3566,7 @@ async function addLink(id) {
   let url = $("#lUrl").value.trim();
   if (!url) { toast("กรุณาวางลิงก์"); return; }
   if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+  if (links(id).some(l => linkKey(l.url) === linkKey(url))) { toast("มีลิงก์นี้ในประเด็นนี้แล้ว"); return; }
   try {
     const item = { title: title || url, url, at: Date.now(), by: byName() };
     const patch = stamp({});
@@ -3408,9 +3582,9 @@ async function deleteLink(id, i) {
   const l = links(id)[i];
   if (!l || !(await askConfirm(`ลบลิงก์ "${l.title}" ?`))) return;
   try {
-    const patch = stamp({});
-    await store.arrayRemove(id, "links", l, patch);
-    state.ev[id] = Object.assign({}, state.ev[id], patch, { links: links(id).filter((_, k) => k !== i) });
+    const patch = stamp({}), key = linkKey(l.url);
+    for (const x of rawLinks(id).filter(o => linkKey(o.url) === key)) await store.arrayRemove(id, "links", x, patch);   // ลบตัวซ้ำทั้งหมดด้วย
+    state.ev[id] = Object.assign({}, state.ev[id], patch, { links: rawLinks(id).filter(o => linkKey(o.url) !== key) });
     renderModal();
   }
   catch (e) { toast("ลบไม่สำเร็จ: " + (e.code || e.message)); }
@@ -3740,7 +3914,7 @@ window.addEventListener("popstate", route);
 /* =====================================================================
    มุมนำเสนอ: สไลด์เต็มจอ หน้าปก → แต่ละด้าน → แต่ละประเด็น
    ===================================================================== */
-const PRES = { open: false, slides: [], i: 0, timer: 0, auto: false, only: false, el: null };
+const PRES = { open: false, slides: [], i: 0, timer: 0, auto: false, only: false, el: null, vk: {} };
 function presSlides() {
   const sl = [{ t: "cover" }];
   SECTIONS.forEach(sec => {
@@ -3758,8 +3932,8 @@ function openPresent(startId) {
     document.addEventListener("keydown", presKey, true);
     let sx = null;
     el.addEventListener("pointerdown", ev => { sx = ev.clientX; });
-    el.addEventListener("pointerup", ev => { if (sx == null) return; const dx = ev.clientX - sx; sx = null; if (Math.abs(dx) > 70 && !ev.target.closest(".pr-strip,.pr-list,.pr-docs")) presGo(PRES.i + (dx < 0 ? 1 : -1)); });
-    PRES.i = 0; PRES.t0 = Date.now(); PRES.notes = false;
+    el.addEventListener("pointerup", ev => { if (sx == null) return; const dx = ev.clientX - sx; sx = null; if (Math.abs(dx) > 70 && !ev.target.closest(".pr-strip,.pr-list,.pr-docs,.pr-doc")) presGo(PRES.i + (dx < 0 ? 1 : -1)); });
+    PRES.i = 0; PRES.t0 = Date.now(); PRES.notes = false; PRES.vk = {};
     clearInterval(PRES.clk); PRES.clk = setInterval(presTick, 1000);
     presPreload();
   }
@@ -3794,6 +3968,35 @@ function presAuto(on) {
   const b = $("#prAuto"); if (b) b.textContent = on ? "⏸ หยุดเล่นอัตโนมัติ" : "▶ เล่นอัตโนมัติ";
 }
 const presShort = { s0: "เอกสารหลัก", s1: "วิชาการ", s2: "งบประมาณ", s3: "บุคคล", s4: "บริหารทั่วไป", s5: "นโยบาย ศธ.", s6: "นโยบาย สพป." };
+// มุมนำเสนอ: เลือกว่าจะโชว์อะไรในกรอบใหญ่ (รูป / PDF / ลิงก์) — ค่าเริ่มต้น: รูปก่อน ไม่มีรูปก็เปิดเอกสารชิ้นแรกให้เลย
+function presView(id, imgs, pdfs, ls) {
+  const k = PRES.vk[id];
+  if (k === "img" && imgs.length) return "img";
+  if (k && k.startsWith("p:") && pdfs.some(f => "p:" + f.id === k)) return k;
+  if (k && k.startsWith("l:") && ls[+k.slice(2)]) return k;
+  if (imgs.length) return "img";
+  if (pdfs.length) return "p:" + pdfs[0].id;
+  if (ls.length) return "l:0";
+  return "img";
+}
+async function presDocFill(S, vk, fs, ls) {
+  const box = $("#prDoc"); if (!box) return;
+  const still = () => PRES.open && PRES.slides[PRES.i] === S && $("#prDoc") === box;
+  if (vk.startsWith("p:")) {
+    const f = fs.find(x => x.id === vk.slice(2)); if (!f) return;
+    try { const src = await fullSrc(f); if (still()) box.innerHTML = `<iframe src="${esc(src)}" title="${esc(f.name)}"></iframe>`; }
+    catch (e) { if (still()) box.innerHTML = `<div class="dfb-load">เปิดเอกสารไม่สำเร็จ</div>`; }
+    return;
+  }
+  const l = ls[+vk.slice(2)]; if (!l) return;
+  const t = l.title || "เอกสาร";
+  if (isFolderUrl(l.url) && DRV.ok !== false) { box.classList.add("dfb"); return folderBrowse(box, "pres|" + l.url, driveId(l.url), t); }
+  if (linkKind(l.url) === "รูปภาพ") { box.innerHTML = `<img src="${esc(l.url)}" alt="">`; return; }
+  const emb = embedUrl(l.url);
+  box.innerHTML = `<iframe src="${esc(emb || l.url)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(t)}"></iframe>
+    ${emb ? "" : `<a class="pr-doc-o" href="${esc(l.url)}" target="_blank" rel="noopener">ถ้าหน้าว่าง กดเปิดต้นฉบับ ↗</a>`}`;
+}
+function presImgs(id) { const up = files(id).filter(f => f.kind === "image"); return up.length ? up : (DRV.ev[id] || []); }
 function presDraw() {
   const el = PRES.el; if (!el) return;
   const S = PRES.slides[PRES.i], n = PRES.slides.length;
@@ -3817,16 +4020,18 @@ function presDraw() {
         return `<button data-go="${id}"><span class="n">${esc(evNo(id))}</span><span>${esc(EV[id].name)}</span><span class="f">${c ? `${c} ไฟล์` : ""}</span></button>`; }).join("")).join("")}</div></div>`;
   } else {
     const id = S.id, e = EV[id], d = evd(id), fs = files(id), ls = links(id);
-    const imgs = fs.filter(f => f.kind === "image"), pdfs = fs.filter(f => f.kind === "pdf"), score = scoreOf(e);
+    const imgs = presImgs(id), pdfs = fs.filter(f => f.kind === "pdf"), score = scoreOf(e);
     const needs = e.need.length ? e.need : [[e.detail || e.name, ""]];
     body = `<div class="pr-slide pr-item"><div>
         <div class="crumb"><span class="n">${esc(evNo(id))}</span><span>${esc(NAVN[e.sec.id] || e.sec.short)}</span>${score ? `<span class="pt">${score} คะแนน</span>` : ""}</div>
         <h2>${esc(e.name)}</h2>
         <div class="pr-need">${needs.slice(0, 8).map(([nm]) => `<div class="${(d.sub || {})[nm] === "มี" ? "ok" : ""}">${esc(nm)}</div>`).join("")}${needs.length > 8 ? `<div>และอีก ${needs.length - 8} รายการ</div>` : ""}</div></div>
       <div class="pr-media">
-        <div class="pr-big" id="prBig">${imgs.length ? `<img id="prImg" src="${imgs[0].thumb}" alt="">` : `<div class="ph"><b>${esc(evNo(id))}</b>${pdfs.length || ls.length ? "เปิดเอกสารจากปุ่มด้านล่าง" : "ดูเอกสารประกอบฉบับจริงได้ที่โรงเรียน"}</div>`}</div>
-        ${imgs.length > 1 ? `<div class="pr-strip">${imgs.map((f, i) => `<img src="${f.thumb}" data-pi="${i}" class="${i ? "" : "on"}" alt="">`).join("")}</div>` : ""}
-        ${pdfs.length || ls.length ? `<div class="pr-docs">${pdfs.map(f => `<button data-pdf="${f.id}">📄 ${esc(f.name)}</button>`).join("")}${ls.map((l, i) => `<button data-lk="${i}">🔗 ${esc(l.title || l.url)}</button>`).join("")}</div>` : ""}
+        ${(() => { const vk = presView(id, imgs, pdfs, ls);
+          if (vk === "img") return `<div class="pr-big" id="prBig">${imgs.length ? `<img id="prImg" src="${imgs[0].thumb}" alt="">` : `<div class="ph"><b>${esc(evNo(id))}</b>${pdfs.length || ls.length ? "เปิดเอกสารจากปุ่มด้านล่าง" : "ดูเอกสารประกอบฉบับจริงได้ที่โรงเรียน"}</div>`}</div>
+            ${imgs.length > 1 ? `<div class="pr-strip">${imgs.map((f, i) => `<img src="${f.thumb}" data-pi="${i}" class="${i ? "" : "on"}" alt="">`).join("")}</div>` : ""}`;
+          return `<div class="pr-doc" id="prDoc"><div class="dfb-load">กำลังเปิดเอกสาร…</div></div>`; })()}
+        ${pdfs.length || ls.length ? `<div class="pr-docs">${imgs.length ? `<button data-pv="img" class="${presView(id, imgs, pdfs, ls) === "img" ? "on" : ""}">🖼 รูปภาพ ${imgs.length} รูป</button>` : ""}${pdfs.map(f => `<button data-pv="p:${f.id}" class="${presView(id, imgs, pdfs, ls) === "p:" + f.id ? "on" : ""}">📄 ${esc(f.name)}</button>`).join("")}${ls.map((l, i) => `<button data-pv="l:${i}" class="${presView(id, imgs, pdfs, ls) === "l:" + i ? "on" : ""}">${isFolderUrl(l.url) ? "📁" : /YouTube/.test(linkKind(l.url)) ? "▶" : "🔗"} ${esc(l.title || l.url)}</button>`).join("")}<button data-pfull title="เปิดเต็มจอ">⛶</button></div>` : ""}
       </div></div>`;
   }
   const jumps = SECTIONS.map(sec => { const k = PRES.slides.findIndex(x => x.t === "sec" && x.sec.id === sec.id); const on = S.t !== "cover" && S.sec.id === sec.id;
@@ -3849,15 +4054,23 @@ function presDraw() {
   el.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => presGo(+b.dataset.jump));
   el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const k = PRES.slides.findIndex(x => x.id === b.dataset.go); if (k >= 0) presGo(k); else toast("ประเด็นนี้ยังไม่มีหลักฐาน (ซ่อนอยู่)"); });
   if (S.t === "ev") {
-    const fs = files(S.id), imgs = fs.filter(f => f.kind === "image"), ls = links(S.id);
+    const fs = files(S.id), imgs = presImgs(S.id), ls = links(S.id);
+    // ไม่มีรูปที่อัปโหลด แต่มีลิงก์ Google Drive: ดึงรูปจากลิงก์มาแสดงในสไลด์
+    if (!fs.some(f => f.kind === "image") && !DRV.ev[S.id] && DRV.ok !== false && ls.some(l => isFolderUrl(l.url) || isDriveFileUrl(l.url)))
+      driveImagesOf(S.id).then(a => { if (a.length && PRES.open && PRES.slides[PRES.i] === S) presDraw(); }).catch(() => {});
     let cur = 0;
     const show = async i => { cur = i; const im = $("#prImg"); if (!im) return; im.src = imgs[i].thumb;
       el.querySelectorAll("[data-pi]").forEach(x => x.classList.toggle("on", +x.dataset.pi === i));
       try { const src = await fullSrc(imgs[i]); if (cur === i && $("#prImg")) $("#prImg").src = src; } catch (e) {} };
-    if (imgs.length) { show(0); $("#prBig").onclick = () => openLightbox(imgs, cur); }
+    if (imgs.length && $("#prBig")) { show(0); $("#prBig").onclick = () => openLightbox(imgs, cur); }
     el.querySelectorAll("[data-pi]").forEach(x => x.onclick = () => show(+x.dataset.pi));
-    el.querySelectorAll("[data-pdf]").forEach(b => b.onclick = () => openPdfTab(fs.find(f => f.id === b.dataset.pdf)));
-    el.querySelectorAll("[data-lk]").forEach(b => b.onclick = () => window.open(ls[+b.dataset.lk].url, "_blank", "noopener"));
+    el.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => { PRES.vk[S.id] = b.dataset.pv; presDraw(); });
+    const vk = presView(S.id, imgs, fs.filter(f => f.kind === "pdf"), ls);
+    const pf = el.querySelector("[data-pfull]");
+    if (pf) pf.onclick = () => { if (vk === "img") { if (imgs.length) openLightbox(imgs, cur); return; }
+      if (vk.startsWith("p:")) return openPdfTab(fs.find(f => f.id === vk.slice(2)));
+      openLinkInSystem(ls[+vk.slice(2)]); };
+    if (vk !== "img") presDocFill(S, vk, fs, ls);
   }
 }
 /* =====================================================================
