@@ -617,7 +617,7 @@
   .pr-cover img{display:block;margin:0 auto;width:120px;height:120px;border-radius:50%;background:#fff;padding:8px;box-shadow:0 0 0 5px rgba(255,212,110,.55),0 30px 60px rgba(0,0,0,.45)}
   .pr-cover .k{display:inline-block;margin:26px 0 8px;padding:6px 16px;border-radius:99px;border:1px solid rgba(255,212,110,.45);color:#ffe6a8;background:rgba(255,212,110,.12);font-weight:700}
   .pr-cover h1{margin:8px 0 6px;font-size:clamp(36px,5vw,72px);line-height:1.12;letter-spacing:-1.5px}
-  .pr-cover h1 em{font-style:normal;padding-bottom:.08em;display:inline-block;background:linear-gradient(100deg,#fff3cf,#ffd46e 40%,#ff9a62);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pr-cover h1 em{font-style:normal;padding-bottom:.08em;display:block;background:linear-gradient(100deg,#fff3cf,#ffd46e 40%,#ff9a62);-webkit-background-clip:text;background-clip:text;color:transparent}
   .pr-cover p{font-size:20px;color:rgba(255,255,255,.75);margin:6px 0 0}
   .pr-cover .row{display:flex;justify-content:center;gap:14px;margin-top:34px;flex-wrap:wrap}
   .pr-cover .row div{min-width:150px;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
@@ -917,6 +917,11 @@
   }
   /* แถบบนสีทึบ ไม่เปลี่ยนสีตามเนื้อหาที่เลื่อนผ่าน */
   .appbar{background:#f7f2f0;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #ebe1df;box-shadow:0 8px 18px -14px rgba(60,10,20,.35)}
+  /* ตราโรงเรียนในกรอบวงกลม: เว้นขอบให้ทั้งภาพอยู่ในวงกลม ไม่ให้ตัวอักษรรอบตราถูกตัด */
+  .pr-cover img{padding:17px;object-fit:contain;box-sizing:border-box}
+  .lk-emb img{padding:9px;object-fit:contain;box-sizing:border-box}
+  .side .emblem img{padding:8px;width:54px;height:54px;object-fit:contain;box-sizing:border-box}
+  @media (max-width:760px){.pr-cover img{padding:14px}}
   @media print{.side,.appbar,.auth,.demo,footer,.tools,.totop,.scrim{display:none!important}.app{display:block}main{padding:0}.noprint,.pbanner{display:none!important}.qrgrid{grid-template-columns:repeat(3,1fr);gap:10px}.qrc{box-shadow:none;border:1px solid #ccc}body{background:#fff}}
 </style>
 </head>
@@ -1484,7 +1489,7 @@ function thFixText(node) {
     }
     if (!TH_RE.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
     thGroups(p).forEach((w, i) => {
-      if (i) frag.appendChild(document.createElement("wbr"));
+      // ไม่ใช้ <wbr> เพราะ Chrome ยอมตัดบรรทัดที่ <wbr> แม้ตั้ง nowrap ไว้ (หัวข้อที่ต้องอยู่บรรทัดเดียวจะหักบรรทัด)
       const e = document.createElement("tw-g"); e.textContent = w; frag.appendChild(e);
     });
   });
@@ -1517,7 +1522,9 @@ thFix(document.body);
 
 /* ---------- ปรับขนาดตัวอักษรอัตโนมัติ: ข้อความสั้นที่ยาวเกินช่อง ย่อให้อยู่บรรทัดเดียว (ไม่ให้คำตกบรรทัด) ---------- */
 const FIT_SEL = [".todo th", ".fit", ".ec-h b", ".tgrp-h b", ".item-h .t", ".ev .nm", ".pbanner .h1", ".shead .h1", ".tile b",
-  ".kpi small", ".ich-h b", ".hbr .hl", ".lvs span:first-child", ".ddm b", ".qrc b", ".st-row b", ".is-k small", ".group-h", ".blk-h", ".mhead .ttl", ".gen dt", ".slip b"].join(",");
+  ".kpi small", ".ich-h b", ".hbr .hl", ".lvs span:first-child", ".ddm b", ".qrc b", ".st-row b", ".is-k small", ".group-h", ".blk-h", ".mhead .ttl", ".gen dt", ".slip b",
+  ".pr-item h2", ".pr-sec h2", ".pr-cover h1 em", ".fbt", ".rp-cover h1", ".yr-new b", ".fbhome b", ".fu-add b"].join(",");
+const FIT_HEAD = ".pbanner .h1,.shead .h1,.mhead .ttl,.pr-item h2,.pr-sec h2,.pr-cover h1 em,.rp-cover h1";
 function fitOne(el, min) {
   el.style.fontSize = ""; el.classList.remove("wrapb"); el.classList.add("nw");
   const w = el.clientWidth, sw = el.scrollWidth;
@@ -1525,10 +1532,14 @@ function fitOne(el, min) {
   const cs = getComputedStyle(el), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
   const base = parseFloat(cs.fontSize), r = (w - pad) / Math.max(1, sw - pad);
   if (r >= min) { el.style.fontSize = (base * r * 0.96).toFixed(2) + "px"; if (el.scrollWidth > el.clientWidth + 1) el.style.fontSize = (base * r * 0.9).toFixed(2) + "px"; }
-  else { el.classList.remove("nw"); el.classList.add("wrapb"); }   // ยาวมาก: ขึ้นบรรทัดใหม่แบบสมดุลแทน
+  else {   // ยาวมากจริง ๆ: ขึ้นเป็น 2 บรรทัดแบบสมดุล และย่อขนาดให้พอดี 2 บรรทัด
+    el.classList.remove("nw"); el.classList.add("wrapb");
+    const r2 = Math.min(1, r * 2 * 0.8);
+    if (r2 < 1) el.style.fontSize = (base * Math.max(r2, min)).toFixed(2) + "px";
+  }
 }
 function fitAll(root) {
-  (root || document).querySelectorAll(FIT_SEL).forEach(el => fitOne(el, el.matches(".pbanner .h1,.shead .h1,.mhead .ttl") ? 0.72 : 0.78));
+  (root || document).querySelectorAll(FIT_SEL).forEach(el => fitOne(el, el.matches(FIT_HEAD) ? 0.55 : 0.7));   // หัวข้อย่อได้ถึง 55% ก่อนยอมขึ้นบรรทัดใหม่
 }
 let fitRaf = 0;
 function scheduleFit() { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => fitAll()); }
