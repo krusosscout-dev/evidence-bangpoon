@@ -954,6 +954,61 @@
   .lc-shot.noimg{min-height:90px}.lc-shot.noimg img{display:none}.lc-shot.noimg span{position:static;display:inline-block;margin:28px}
   .dv-o{position:static;width:40px;height:40px;font-size:20px;flex:none;margin-left:auto;text-decoration:none;display:grid;place-items:center}
   @media (max-width:760px){.dfb-grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}.dfb{max-height:420px}}
+
+  /* ---------- ป้ายยินดีต้อนรับ ---------- */
+  .wb{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;margin:0 0 22px;color:#fff7ea;padding:26px 44px 0;
+    background:radial-gradient(60% 70% at 12% 8%,rgba(214,24,52,.85),transparent 70%),radial-gradient(55% 60% at 96% 100%,rgba(176,104,12,.75),transparent 70%),#22030c;box-shadow:0 24px 60px -30px rgba(40,3,12,.9)}
+  .wb::before{content:"";position:absolute;inset:auto -20% 0 -20%;height:60%;z-index:-1;background-image:linear-gradient(rgba(255,212,110,.2) 2px,transparent 2px),linear-gradient(90deg,rgba(255,212,110,.2) 2px,transparent 2px);background-size:70px 70px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent 85%);mask-image:linear-gradient(to top,#000,transparent 85%)}
+  .wb::after{content:"";position:absolute;left:22%;top:-40%;width:9%;height:180%;z-index:-1;transform:rotate(32deg);background:linear-gradient(90deg,transparent,rgba(255,226,150,.14),transparent)}
+  .wb-c{position:absolute;width:44px;height:44px;border:0 solid #ffd46e}
+  .wb-c.tl{left:14px;top:14px;border-left-width:3px;border-top-width:3px}.wb-c.tr{right:14px;top:14px;border-right-width:3px;border-top-width:3px}
+  .wb-c.bl{left:14px;bottom:104px;border-left-width:3px;border-bottom-width:3px}.wb-c.br{right:14px;bottom:104px;border-right-width:3px;border-bottom-width:3px}
+  .wb-top{display:flex;align-items:center;gap:14px;font-size:13.5px;font-weight:700;letter-spacing:1.5px;color:#ffe6a8;padding:0 30px}
+  .wb-top i{flex:1;height:2px;background:linear-gradient(90deg,rgba(255,212,110,.7),rgba(255,212,110,.05))}
+  .wb-top .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5cf0a0;box-shadow:0 0 10px #5cf0a0;margin-right:8px;vertical-align:1px}
+  .wb-main{display:flex;align-items:center;gap:44px;padding:22px 20px 26px}
+  .wb-emb{position:relative;flex:0 0 250px;height:250px;display:grid;place-items:center}
+  .wb-emb .r1{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffd46e 0 50deg,transparent 50deg 70deg,rgba(255,212,110,.55) 70deg 160deg,transparent 160deg 185deg,#ffd46e 185deg 230deg,transparent 230deg 250deg,rgba(255,212,110,.55) 250deg 340deg,transparent 340deg);-webkit-mask-image:radial-gradient(circle,transparent 118px,#000 119px,#000 124px,transparent 125px);mask-image:radial-gradient(circle,transparent 118px,#000 119px,#000 124px,transparent 125px);animation:wbspin 40s linear infinite}
+  .wb-emb .r2{position:absolute;inset:16px;border-radius:50%;border:2px dashed rgba(255,212,110,.6);animation:wbspin 60s linear infinite reverse}
+  .wb-emb .disk{position:relative;width:186px;height:186px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#fff6e4 70%,#f6dfb0);box-shadow:0 0 0 7px #ffd46e,0 0 0 11px rgba(58,6,17,.9),0 0 0 13px rgba(255,212,110,.7),0 0 60px rgba(255,190,80,.5)}
+  .wb-emb .disk img{width:140px;height:140px;object-fit:contain;padding:0}
+  @keyframes wbspin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.wb-emb .r1,.wb-emb .r2{animation:none}}
+  .wb-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+  .wb-pill{align-self:flex-start;max-width:100%;padding:5px 16px;border-radius:999px;border:1.5px solid rgba(255,212,110,.6);background:rgba(255,212,110,.1);font-size:14.5px;font-weight:600;color:#ffe6a8}
+  .wb-h{margin:0;font-size:clamp(52px,7vw,96px);line-height:1.12;font-weight:800;background:linear-gradient(180deg,#fffbe8,#ffd46e 45%,#e7952b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,190,80,.5)) drop-shadow(0 4px 0 rgba(60,8,18,.8))}
+  .wb-g{display:flex;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,28px);font-weight:600}.wb-g i{flex:0 0 46px;height:3px;border-radius:2px;background:#ffd46e;box-shadow:0 0 10px #ffd46e}
+  .wb-row{display:flex;gap:14px;align-items:stretch}.wb-row .wb-card{flex:1;min-width:0;justify-content:center;align-items:stretch;text-align:center;gap:2px}.wb-card b,.wb-card span{display:block;min-width:0;max-width:100%}
+  .wb-qr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,212,110,.45)}
+  .wb-qrbox{display:block;width:118px;height:118px;padding:5px;background:#fff;border-radius:10px;box-sizing:content-box}
+  .wb-qrbox img,.wb-qrbox canvas{display:block;width:118px!important;height:118px!important}
+  .wb-qr small{font-size:13px;line-height:1.3;font-weight:700;color:#ffe6a8;text-align:center}
+  .wb-slide .wb-qrbox,.wb-slide .wb-qrbox img,.wb-slide .wb-qrbox canvas{width:150px!important;height:150px!important}
+  .wb-card{position:relative;display:flex;flex-direction:column;padding:14px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1.5px solid rgba(255,212,110,.45)}
+  .wb-card .k1,.wb-card .k2{position:absolute;width:24px;height:24px;border:0 solid #ffd46e}
+  .wb-card .k1{left:-2px;top:-2px;border-left-width:3px;border-top-width:3px;border-top-left-radius:16px}.wb-card .k2{right:-2px;bottom:-2px;border-right-width:3px;border-bottom-width:3px;border-bottom-right-radius:16px}
+  .wb-card b{font-size:clamp(34px,4.6vw,64px);line-height:1.2;color:#fff;text-shadow:0 0 20px rgba(255,212,110,.35)}
+  .wb-card span{font-size:clamp(17px,1.9vw,25px);font-weight:600;color:#ffe6a8;line-height:1.4}
+  .wb-card span+span{font-size:clamp(15px,1.6vw,21px);color:#f3dcc6;font-weight:500}
+  .wb-slide .wb-card b{font-size:clamp(40px,4.4vw,76px)}.wb-slide .wb-card span{font-size:clamp(18px,1.8vw,28px)}.wb-slide .wb-card span+span{font-size:clamp(16px,1.5vw,23px)}
+  .wb-d{margin:0;font-size:clamp(14px,1.4vw,17px);line-height:1.6;color:#f3dcc6}
+  .wb-bot{position:relative;margin:0 -44px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 44px;background:linear-gradient(90deg,#ffe7a0,#ffd46e 45%,#f6a94a);color:#2a0410;border-top:3px solid #fff6d8}
+  .wb-date{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:12px;background:#2a0410;color:#ffd46e;font-size:clamp(16px,1.7vw,22px);font-weight:700}
+  .wb-date svg{width:22px;height:22px}.wb-time{font-size:clamp(15px,1.5vw,20px);font-weight:700}
+  .wb-from{flex:1;min-width:220px;text-align:right;font-size:clamp(14px,1.4vw,18px);font-weight:700}
+  .pr-wel{display:flex;align-items:center;justify-content:center;padding:0 70px}
+  .wb-slide{width:min(1500px,100%);margin:0;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .wb-slide .wb-h{font-size:clamp(60px,7.4vw,130px)}
+  @media (max-width:760px){
+    .wb{padding:18px 18px 0;border-radius:20px}.wb-top{padding:0 18px;font-size:11px}.wb-top i,.wb-top span:last-child{display:none}
+    .wb-main{flex-direction:column;gap:14px;padding:16px 0 18px;text-align:center}.wb-emb{flex-basis:auto;width:180px;height:180px}
+    .wb-emb .r1{-webkit-mask-image:radial-gradient(circle,transparent 84px,#000 85px,#000 89px,transparent 90px);mask-image:radial-gradient(circle,transparent 84px,#000 85px,#000 89px,transparent 90px)}
+    .wb-emb .disk{width:132px;height:132px}.wb-emb .disk img{width:100px;height:100px}
+    .wb-row{flex-direction:column;align-items:center;align-self:stretch}.wb-row .wb-card{align-self:stretch}
+    .wb-txt{align-items:center}.wb-pill{align-self:center;font-size:12.5px}.wb-g i{display:none}.wb-card{align-self:stretch}
+    .wb-c.bl,.wb-c.br{display:none}.wb-bot{margin:0 -18px;padding:14px 18px;justify-content:center}.wb-from{text-align:center}
+    .pr-wel{padding:0 10px}
+  }
   @media print{.side,.appbar,.auth,.demo,footer,.tools,.totop,.scrim{display:none!important}.app{display:block}main{padding:0}.noprint,.pbanner{display:none!important}.qrgrid{grid-template-columns:repeat(3,1fr);gap:10px}.qrc{box-shadow:none;border:1px solid #ccc}body{background:#fff}}
 </style>
 </head>
@@ -1483,7 +1538,7 @@ function renderChrome() {
 }
 
 /* ---------- ตัดบรรทัดภาษาไทยให้ตัดระหว่างคำ ไม่ตัดกลางคำ (เช่น ไม่ให้ "การ|ศึกษา" หรือ "หลัก|ฐาน" แยกบรรทัด) ---------- */
-const TH_GLOSS = new Set(["บริหารงาน", "ความเห็นชอบ", "เห็นชอบ", "นำไปใช้", "การนำไปใช้", "ประกอบการตัดสินใจ", "การตัดสินใจ", "ตัดสินใจ", "ความคิดสร้างสรรค์", "สร้างสรรค์", "การจัดการศึกษา", "ข่าวประชาสัมพันธ์", "จุดเน้น", "ครอบคลุม", "ภาคีเครือข่าย", "ธรรมาภิบาล", "เหลื่อมล้ำ", "ความเหลื่อมล้ำ", "ผู้ประกอบการ", "อิเล็กทรอนิกส์", "พาณิชย์", "ข้อเสนอแนะ", "ความคิดเห็น", "ติดตามผล", "มุมนำเสนอ", "สถานศึกษา", "ทางการศึกษา", "ตอนต้น", "ตอนปลาย", "ผลการประเมิน", "รายงานการประชุม", "ข่าวประชาสัมพันธ์", "กดปุ่ม", "กลั่นแกล้ง", "กลางคัน", "กลุ่มเป้าหมาย", "การกำกับ", "การควบคุม", "การซ้อม", "การตัดสินใจ", "การทดลอง", "การทำงาน", "การบริหาร", "การบัญชี", "การปฏิบัติ", "การประชุม", "การประมาณ", "การประสานงาน", "การประเมิน", "การประเมินผล", "การป้องกัน", "การพัฒนา", "การมอบหมาย", "การรอคอย", "การรักษา", "การวางแผน", "การวิจัย", "การศึกษา", "การสอน", "การสื่อสาร", "การอนุรักษ์", "การอบรม", "การเขียน", "การเงิน", "การเปลี่ยนแปลง", "การเฝ้า", "การเยี่ยม", "การเรียน", "การเรียนรู้", "การแก้ปัญหา", "การแสดง", "การใช้งาน", "กำลังใจ", "กิจกรรม", "ก่อนหน้า", "ขนาดเล็ก", "ขยายผล", "ขอความร่วมมือ", "ขับเคลื่อน", "ขั้นตอน", "ขาดเรียน", "ขึ้นปีใหม่", "ข้อตกลง", "ข้อมูล", "ข้อมูลจริง", "ข้อมูลทั่วไป", "ข้อมูลเข้า", "ข้อเสนอแนะ", "คงเหลือ", "คณะกรรมการ", "คนอื่น", "ครบถ้วน", "ครึ่งหนึ่ง", "ครุภัณฑ์", "ครูผู้สอน", "ควบคุมภายใน", "ความก้าวหน้า", "ความคิดเห็น", "ความคืบหน้า", "ความคุ้มค่า", "ความช่วยเหลือ", "ความซ้ำซ้อน", "ความต้องการ", "ความถูกต้อง", "ความประพฤติ", "ความปลอดภัย", "ความพร้อม", "ความพึงพอใจ", "ความยั่งยืน", "ความรับผิดชอบ", "ความรุนแรง", "ความรู้", "ความร่วมมือ", "ความสอดคล้อง", "ความสะอาด", "ความสามารถ", "ความเป็นอยู่", "ความเป็นไทย", "ความเสี่ยง", "ความเหมาะสม", "ความเหลื่อมล้ำ", "ความเห็น", "คัดกรอง", "คัดลอก", "คัดเลือก", "คัดแยก", "คำบรรยาย", "คำสั่ง", "คำอธิบาย", "คำแนะนำ", "คุณธรรม", "คุณภาพ", "คุ้มค่า", "คู่มือการใช้", "ค่าใช้จ่าย", "ค้นพบ", "งบประมาณ", "งานธุรการ", "งานบุคคล", "งานประจำปี", "งานวิจัย", "งานวิชาการ", "งานสอน", "งานสารบรรณ", "งานอาชีพ", "จดหมายข่าว", "จริยธรรม", "จัดการเรียนรู้", "จัดกิจกรรม", "จัดซื้อจัดจ้าง", "จัดทำ", "จัดเก็บ", "จับคู่", "จำไว้", "จิตอาสา", "จุดอ่อน", "ชั้นเรียน", "ชิ้นงาน", "ช่วยกัน", "ช่วยเหลือ", "ช่องทาง", "ช่องทางสื่อสาร", "ซักซ้อม", "ซ่อมบำรุง", "ซ้ำซ้อน", "ฐานข้อมูล", "ดาวน์โหลด", "ดำรงชีวิต", "ดำเนินการ", "ดำเนินงาน", "ดิจิทัล", "ดีขึ้น", "ด้านการบริหาร", "ด้านบน", "ด้านล่าง", "ตรงกัน", "ตรวจรับ", "ตรวจสอบ", "ตอบกลับ", "ตอบรับ", "ตัดสินใจ", "ตัวชี้วัด", "ตัวอย่าง", "ตัวอักษร", "ตัวเลือก", "ตัวเอง", "ตัวใหม่", "ตั้งค่า", "ตามที่", "ตามปกติ", "ตามระเบียบ", "ตามลำดับ", "ตารางสอน", "ตารางเรียน", "ติดตั้ง", "ติดตาม", "ตีพิมพ์", "ต่อยอด", "ต่อเนื่อง", "ต่อไป", "ต้นสังกัด", "ถอยหลัง", "ถัดไป", "ถูกต้อง", "ทดลองใช้", "ทะเบียน", "ทักษะ", "ทันเวลา", "ทับกัน", "ทั่วไป", "ทั้งสอง", "ทางการเรียน", "ทางราชการ", "ทางวิชาการ", "ทางแก้", "ที่ตั้ง", "ที่นี่", "ที่ผ่านมา", "ที่สูง", "ที่อยู่", "ที่เกิด", "ที่เก็บ", "ทุกคน", "ทุกครั้งที่", "ทุกเมื่อ", "ทุนการศึกษา", "ท้องถิ่น", "ธรรมาภิบาล", "นวัตกรรม", "นักธุรกิจ", "นักเรียน", "นำเข้า", "นำเสนอ", "นำไปใช้", "นิเทศ", "นโยบาย", "น้ำดื่ม", "บทเรียน", "บริหาร", "บริหารงาน", "บอกชื่อ", "บัญชี", "บัญชีชื่อ", "บัญชีเงินสด", "บันทึก", "บางคน", "บางปูน", "บำรุงรักษา", "บุคคลภายนอก", "บุคลากร", "บูรณาการ", "ปฏิบัติการ", "ปฏิบัติงาน", "ปฏิบัติหน้าที่", "ประกอบการ", "ประกอบธุรกิจ", "ประกันคุณภาพ", "ประจำปี", "ประจำวัน", "ประจำเดือน", "ประชาธิปไตย", "ประชาสัมพันธ์", "ประถมศึกษา", "ประยุกต์ใช้", "ประเด็น", "ประเมินตนเอง", "ประเมินผล", "ปรัชญา", "ปรับโครงสร้าง", "ปลายทาง", "ปลายปี", "ปิดบัญชี", "ปีการศึกษา", "ปีก่อน", "ปีงบประมาณ", "ปีใหม่", "ผลกระทบ", "ผลการ", "ผลการดำเนินงาน", "ผลการเรียน", "ผลงาน", "ผลสรุป", "ผลสอบ", "ผลสะท้อน", "ผลสัมฤทธิ์", "ผลสำรวจ", "ผลสำเร็จ", "ผิดพลาด", "ผู้ดูแล", "ผู้บริหาร", "ผู้ปกครอง", "ผู้ประกอบการ", "ผู้พัฒนา", "ผู้รับผิดชอบ", "ผู้อำนวยการ", "ผู้เกี่ยวข้อง", "ผู้เข้าชม", "ผู้เข้าร่วม", "ผู้เรียน", "ผู้ใช้", "ผู้ใช้งาน", "ฝ่ายวิชาการ", "พระบรมราโชบาย", "พรีวิว", "พร้อมกัน", "พอเพียง", "พัสดุ", "พึงประสงค์", "พื้นฐาน", "ภัยพิบัติ", "ภาคเรียน", "ภาคเอกชน", "ภาพถ่าย", "ภาพรวม", "ภายหลัง", "ภายใต้", "ภาระงาน", "ภาษาอังกฤษ", "ภาษาไทย", "มอบหมาย", "มัธยมศึกษา", "มากขึ้น", "มาจาก", "มาตรการป้องกัน", "มาตรฐาน", "มีความรู้", "มีปัญหา", "มีสีสัน", "มีส่วนร่วม", "มีหัว", "มีแนวโน้ม", "มือถือ", "มุมนำเสนอ", "มุมมอง", "มูลค่าเพิ่ม", "ยกระดับ", "ยอดขาย", "ยังมี", "ยังอยู่", "ยาเสพติด", "ย้อนกลับ", "ย้อนหลัง", "รหัสผ่าน", "รอบด้าน", "ระบบข้อมูล", "ระยะเวลา", "ระเบียบการ", "รับบริจาค", "รับผิด", "รับผิดชอบ", "รับมอบหมาย", "รับสัญญาณ", "รายการ", "รายงาน", "รายจ่าย", "รายชื่อ", "รายตัว", "รายบุคคล", "รายปี", "รายละเอียด", "รายวัน", "รายสัปดาห์", "รายเดือน", "รายได้", "รุ่นใหม่", "รูปภาพ", "รูปแบบ", "ร่วมกัน", "ร่วมกับ", "ร่องรอย", "ร้องเรียน", "ร้อยละ", "ร้านค้า", "ลงทะเบียน", "ลงนาม", "ลงมือทำ", "ลดตัว", "ลองของ", "ลิงก์", "ลิสต์", "ลูกจ้างประจำ", "ลูกเสือ", "วัดบางปูน", "วันที่", "วันนี้", "วันเกิด", "วิชาการ", "วิชาเอก", "วิธีการ", "วิธีใช้", "วิสัยทัศน์", "วิเคราะห์", "สถานที่", "สถานศึกษา", "สภาพแวดล้อม", "สมุดบัญชี", "สรุปผล", "สอดแทรก", "สักครู่", "สังเคราะห์", "สาธารณูปโภค", "สารสนเทศ", "สำนักงาน", "สำนักงานเขต", "สิงห์บุรี", "สิ่งประดิษฐ์", "สิ่งแวดล้อม", "สีแดง", "สื่อการสอน", "ส่งต่อ", "ส่งเสริม", "ส่วนตัว", "ส่วนบุคคล", "ส่วนหัว", "หนังสือราชการ", "หน่วยงาน", "หน้าจอ", "หน้าด้าน", "หน้าปก", "หน้าแรก", "หรือยัง", "หรือไม่", "หลักฐาน", "หลักฐานประกอบ", "หลักสูตร", "หลังกับ", "หลากหลาย", "หลายครั้ง", "อนุโมทนาบัตร", "อยู่แล้ว", "ออกจาก", "ออกอากาศ", "อัคคีภัย", "อัตลักษณ์", "อัตโนมัติ", "อัปโหลด", "อาคารสถานที่", "อารบิก", "อาหารกลางวัน", "อินเทอร์เน็ต", "อีกครั้ง", "เกิดขึ้น", "เกินไป", "เกียรติบัตร", "เก็บรักษา", "เขตพื้นที่", "เข้าชม", "เข้าถึง", "เข้ามา", "เข้าสู่ระบบ", "เครือข่าย", "เครื่องมือ", "เงินฝาก", "เงินเดือน", "เจ้าหน้าที่", "เฉพาะที่", "เชิงรุก", "เชื่อมต่อ", "เชื่อมโยง", "เดินทาง", "เต็มจอ", "เทคโนโลยี", "เท่ากัน", "เบื้องหลัง", "เปรียบเทียบ", "เปลี่ยนเป็น", "เปิดเผย", "เป็นตาราง", "เป็นต้นแบบ", "เป็นธรรม", "เป็นพิเศษ", "เป็นระบบ", "เป็นระยะ", "เป็นราย", "เป็นหมวดหมู่", "เป้าหมาย", "เผชิญเหตุ", "เผยแพร่", "เพิ่มเติม", "เพียงพอ", "เพื่อให้", "เมนูหลัก", "เริ่มต้น", "เรียนรู้", "เรียลไทม์", "เรื่องเล่า", "เลยกำหนด", "เล่านิทาน", "เวลาเรียน", "เว็บไซต์", "เศรษฐกิจพอเพียง", "เสริมสร้าง", "เสร็จสิ้น", "เส้นทาง", "เหมาะกับ", "เหมาะสม", "เหลือใช้", "เห็นชอบ", "เอกสาร", "แก้ปัญหา", "แค่นั้น", "แจ้งเหตุ", "แต่งตั้ง", "แต่ละครั้ง", "แนวตั้ง", "แนวนอน", "แนวปฏิบัติ", "แนวโน้ม", "แบบทดสอบ", "แบบฟอร์ม", "แบ่งระดับ", "แผนงาน", "แฟ้มเอกสาร", "แยกกัน", "แรงจูงใจ", "แลกเปลี่ยน", "แล้วด้วย", "แล้วแต่", "แวดล้อม", "แสดงผล", "แสดงว่า", "แอดมิน", "โครงหน้า", "โปรเจกต์", "โภชนาการ", "โรงพยาบาล", "โรงเรียน", "ใช้กับ", "ใช้งาน", "ใช้จ่าย", "ใช้แล้ว", "ใช้ไม่ได้", "ใบเสร็จ", "ใบเสร็จรับเงิน", "ใส่รหัส", "ให้ความรู้", "ให้คะแนน", "ให้บริการ", "ได้รับ", "ไฟล์", "ไม่ต้อง", "ไม่ต้องการ", "ไม่อย่างนั้น"]);
+const TH_GLOSS = new Set(["ยินดีต้อนรับ", "ศึกษานิเทศก์", "คณะผู้นิเทศ", "โรงเรียนวัดบางปูน", "บริหารงาน", "ความเห็นชอบ", "เห็นชอบ", "นำไปใช้", "การนำไปใช้", "ประกอบการตัดสินใจ", "การตัดสินใจ", "ตัดสินใจ", "ความคิดสร้างสรรค์", "สร้างสรรค์", "การจัดการศึกษา", "ข่าวประชาสัมพันธ์", "จุดเน้น", "ครอบคลุม", "ภาคีเครือข่าย", "ธรรมาภิบาล", "เหลื่อมล้ำ", "ความเหลื่อมล้ำ", "ผู้ประกอบการ", "อิเล็กทรอนิกส์", "พาณิชย์", "ข้อเสนอแนะ", "ความคิดเห็น", "ติดตามผล", "มุมนำเสนอ", "สถานศึกษา", "ทางการศึกษา", "ตอนต้น", "ตอนปลาย", "ผลการประเมิน", "รายงานการประชุม", "ข่าวประชาสัมพันธ์", "กดปุ่ม", "กลั่นแกล้ง", "กลางคัน", "กลุ่มเป้าหมาย", "การกำกับ", "การควบคุม", "การซ้อม", "การตัดสินใจ", "การทดลอง", "การทำงาน", "การบริหาร", "การบัญชี", "การปฏิบัติ", "การประชุม", "การประมาณ", "การประสานงาน", "การประเมิน", "การประเมินผล", "การป้องกัน", "การพัฒนา", "การมอบหมาย", "การรอคอย", "การรักษา", "การวางแผน", "การวิจัย", "การศึกษา", "การสอน", "การสื่อสาร", "การอนุรักษ์", "การอบรม", "การเขียน", "การเงิน", "การเปลี่ยนแปลง", "การเฝ้า", "การเยี่ยม", "การเรียน", "การเรียนรู้", "การแก้ปัญหา", "การแสดง", "การใช้งาน", "กำลังใจ", "กิจกรรม", "ก่อนหน้า", "ขนาดเล็ก", "ขยายผล", "ขอความร่วมมือ", "ขับเคลื่อน", "ขั้นตอน", "ขาดเรียน", "ขึ้นปีใหม่", "ข้อตกลง", "ข้อมูล", "ข้อมูลจริง", "ข้อมูลทั่วไป", "ข้อมูลเข้า", "ข้อเสนอแนะ", "คงเหลือ", "คณะกรรมการ", "คนอื่น", "ครบถ้วน", "ครึ่งหนึ่ง", "ครุภัณฑ์", "ครูผู้สอน", "ควบคุมภายใน", "ความก้าวหน้า", "ความคิดเห็น", "ความคืบหน้า", "ความคุ้มค่า", "ความช่วยเหลือ", "ความซ้ำซ้อน", "ความต้องการ", "ความถูกต้อง", "ความประพฤติ", "ความปลอดภัย", "ความพร้อม", "ความพึงพอใจ", "ความยั่งยืน", "ความรับผิดชอบ", "ความรุนแรง", "ความรู้", "ความร่วมมือ", "ความสอดคล้อง", "ความสะอาด", "ความสามารถ", "ความเป็นอยู่", "ความเป็นไทย", "ความเสี่ยง", "ความเหมาะสม", "ความเหลื่อมล้ำ", "ความเห็น", "คัดกรอง", "คัดลอก", "คัดเลือก", "คัดแยก", "คำบรรยาย", "คำสั่ง", "คำอธิบาย", "คำแนะนำ", "คุณธรรม", "คุณภาพ", "คุ้มค่า", "คู่มือการใช้", "ค่าใช้จ่าย", "ค้นพบ", "งบประมาณ", "งานธุรการ", "งานบุคคล", "งานประจำปี", "งานวิจัย", "งานวิชาการ", "งานสอน", "งานสารบรรณ", "งานอาชีพ", "จดหมายข่าว", "จริยธรรม", "จัดการเรียนรู้", "จัดกิจกรรม", "จัดซื้อจัดจ้าง", "จัดทำ", "จัดเก็บ", "จับคู่", "จำไว้", "จิตอาสา", "จุดอ่อน", "ชั้นเรียน", "ชิ้นงาน", "ช่วยกัน", "ช่วยเหลือ", "ช่องทาง", "ช่องทางสื่อสาร", "ซักซ้อม", "ซ่อมบำรุง", "ซ้ำซ้อน", "ฐานข้อมูล", "ดาวน์โหลด", "ดำรงชีวิต", "ดำเนินการ", "ดำเนินงาน", "ดิจิทัล", "ดีขึ้น", "ด้านการบริหาร", "ด้านบน", "ด้านล่าง", "ตรงกัน", "ตรวจรับ", "ตรวจสอบ", "ตอบกลับ", "ตอบรับ", "ตัดสินใจ", "ตัวชี้วัด", "ตัวอย่าง", "ตัวอักษร", "ตัวเลือก", "ตัวเอง", "ตัวใหม่", "ตั้งค่า", "ตามที่", "ตามปกติ", "ตามระเบียบ", "ตามลำดับ", "ตารางสอน", "ตารางเรียน", "ติดตั้ง", "ติดตาม", "ตีพิมพ์", "ต่อยอด", "ต่อเนื่อง", "ต่อไป", "ต้นสังกัด", "ถอยหลัง", "ถัดไป", "ถูกต้อง", "ทดลองใช้", "ทะเบียน", "ทักษะ", "ทันเวลา", "ทับกัน", "ทั่วไป", "ทั้งสอง", "ทางการเรียน", "ทางราชการ", "ทางวิชาการ", "ทางแก้", "ที่ตั้ง", "ที่นี่", "ที่ผ่านมา", "ที่สูง", "ที่อยู่", "ที่เกิด", "ที่เก็บ", "ทุกคน", "ทุกครั้งที่", "ทุกเมื่อ", "ทุนการศึกษา", "ท้องถิ่น", "ธรรมาภิบาล", "นวัตกรรม", "นักธุรกิจ", "นักเรียน", "นำเข้า", "นำเสนอ", "นำไปใช้", "นิเทศ", "นโยบาย", "น้ำดื่ม", "บทเรียน", "บริหาร", "บริหารงาน", "บอกชื่อ", "บัญชี", "บัญชีชื่อ", "บัญชีเงินสด", "บันทึก", "บางคน", "บางปูน", "บำรุงรักษา", "บุคคลภายนอก", "บุคลากร", "บูรณาการ", "ปฏิบัติการ", "ปฏิบัติงาน", "ปฏิบัติหน้าที่", "ประกอบการ", "ประกอบธุรกิจ", "ประกันคุณภาพ", "ประจำปี", "ประจำวัน", "ประจำเดือน", "ประชาธิปไตย", "ประชาสัมพันธ์", "ประถมศึกษา", "ประยุกต์ใช้", "ประเด็น", "ประเมินตนเอง", "ประเมินผล", "ปรัชญา", "ปรับโครงสร้าง", "ปลายทาง", "ปลายปี", "ปิดบัญชี", "ปีการศึกษา", "ปีก่อน", "ปีงบประมาณ", "ปีใหม่", "ผลกระทบ", "ผลการ", "ผลการดำเนินงาน", "ผลการเรียน", "ผลงาน", "ผลสรุป", "ผลสอบ", "ผลสะท้อน", "ผลสัมฤทธิ์", "ผลสำรวจ", "ผลสำเร็จ", "ผิดพลาด", "ผู้ดูแล", "ผู้บริหาร", "ผู้ปกครอง", "ผู้ประกอบการ", "ผู้พัฒนา", "ผู้รับผิดชอบ", "ผู้อำนวยการ", "ผู้เกี่ยวข้อง", "ผู้เข้าชม", "ผู้เข้าร่วม", "ผู้เรียน", "ผู้ใช้", "ผู้ใช้งาน", "ฝ่ายวิชาการ", "พระบรมราโชบาย", "พรีวิว", "พร้อมกัน", "พอเพียง", "พัสดุ", "พึงประสงค์", "พื้นฐาน", "ภัยพิบัติ", "ภาคเรียน", "ภาคเอกชน", "ภาพถ่าย", "ภาพรวม", "ภายหลัง", "ภายใต้", "ภาระงาน", "ภาษาอังกฤษ", "ภาษาไทย", "มอบหมาย", "มัธยมศึกษา", "มากขึ้น", "มาจาก", "มาตรการป้องกัน", "มาตรฐาน", "มีความรู้", "มีปัญหา", "มีสีสัน", "มีส่วนร่วม", "มีหัว", "มีแนวโน้ม", "มือถือ", "มุมนำเสนอ", "มุมมอง", "มูลค่าเพิ่ม", "ยกระดับ", "ยอดขาย", "ยังมี", "ยังอยู่", "ยาเสพติด", "ย้อนกลับ", "ย้อนหลัง", "รหัสผ่าน", "รอบด้าน", "ระบบข้อมูล", "ระยะเวลา", "ระเบียบการ", "รับบริจาค", "รับผิด", "รับผิดชอบ", "รับมอบหมาย", "รับสัญญาณ", "รายการ", "รายงาน", "รายจ่าย", "รายชื่อ", "รายตัว", "รายบุคคล", "รายปี", "รายละเอียด", "รายวัน", "รายสัปดาห์", "รายเดือน", "รายได้", "รุ่นใหม่", "รูปภาพ", "รูปแบบ", "ร่วมกัน", "ร่วมกับ", "ร่องรอย", "ร้องเรียน", "ร้อยละ", "ร้านค้า", "ลงทะเบียน", "ลงนาม", "ลงมือทำ", "ลดตัว", "ลองของ", "ลิงก์", "ลิสต์", "ลูกจ้างประจำ", "ลูกเสือ", "วัดบางปูน", "วันที่", "วันนี้", "วันเกิด", "วิชาการ", "วิชาเอก", "วิธีการ", "วิธีใช้", "วิสัยทัศน์", "วิเคราะห์", "สถานที่", "สถานศึกษา", "สภาพแวดล้อม", "สมุดบัญชี", "สรุปผล", "สอดแทรก", "สักครู่", "สังเคราะห์", "สาธารณูปโภค", "สารสนเทศ", "สำนักงาน", "สำนักงานเขต", "สิงห์บุรี", "สิ่งประดิษฐ์", "สิ่งแวดล้อม", "สีแดง", "สื่อการสอน", "ส่งต่อ", "ส่งเสริม", "ส่วนตัว", "ส่วนบุคคล", "ส่วนหัว", "หนังสือราชการ", "หน่วยงาน", "หน้าจอ", "หน้าด้าน", "หน้าปก", "หน้าแรก", "หรือยัง", "หรือไม่", "หลักฐาน", "หลักฐานประกอบ", "หลักสูตร", "หลังกับ", "หลากหลาย", "หลายครั้ง", "อนุโมทนาบัตร", "อยู่แล้ว", "ออกจาก", "ออกอากาศ", "อัคคีภัย", "อัตลักษณ์", "อัตโนมัติ", "อัปโหลด", "อาคารสถานที่", "อารบิก", "อาหารกลางวัน", "อินเทอร์เน็ต", "อีกครั้ง", "เกิดขึ้น", "เกินไป", "เกียรติบัตร", "เก็บรักษา", "เขตพื้นที่", "เข้าชม", "เข้าถึง", "เข้ามา", "เข้าสู่ระบบ", "เครือข่าย", "เครื่องมือ", "เงินฝาก", "เงินเดือน", "เจ้าหน้าที่", "เฉพาะที่", "เชิงรุก", "เชื่อมต่อ", "เชื่อมโยง", "เดินทาง", "เต็มจอ", "เทคโนโลยี", "เท่ากัน", "เบื้องหลัง", "เปรียบเทียบ", "เปลี่ยนเป็น", "เปิดเผย", "เป็นตาราง", "เป็นต้นแบบ", "เป็นธรรม", "เป็นพิเศษ", "เป็นระบบ", "เป็นระยะ", "เป็นราย", "เป็นหมวดหมู่", "เป้าหมาย", "เผชิญเหตุ", "เผยแพร่", "เพิ่มเติม", "เพียงพอ", "เพื่อให้", "เมนูหลัก", "เริ่มต้น", "เรียนรู้", "เรียลไทม์", "เรื่องเล่า", "เลยกำหนด", "เล่านิทาน", "เวลาเรียน", "เว็บไซต์", "เศรษฐกิจพอเพียง", "เสริมสร้าง", "เสร็จสิ้น", "เส้นทาง", "เหมาะกับ", "เหมาะสม", "เหลือใช้", "เห็นชอบ", "เอกสาร", "แก้ปัญหา", "แค่นั้น", "แจ้งเหตุ", "แต่งตั้ง", "แต่ละครั้ง", "แนวตั้ง", "แนวนอน", "แนวปฏิบัติ", "แนวโน้ม", "แบบทดสอบ", "แบบฟอร์ม", "แบ่งระดับ", "แผนงาน", "แฟ้มเอกสาร", "แยกกัน", "แรงจูงใจ", "แลกเปลี่ยน", "แล้วด้วย", "แล้วแต่", "แวดล้อม", "แสดงผล", "แสดงว่า", "แอดมิน", "โครงหน้า", "โปรเจกต์", "โภชนาการ", "โรงพยาบาล", "โรงเรียน", "ใช้กับ", "ใช้งาน", "ใช้จ่าย", "ใช้แล้ว", "ใช้ไม่ได้", "ใบเสร็จ", "ใบเสร็จรับเงิน", "ใส่รหัส", "ให้ความรู้", "ให้คะแนน", "ให้บริการ", "ได้รับ", "ไฟล์", "ไม่ต้อง", "ไม่ต้องการ", "ไม่อย่างนั้น"]);
 const TH_MAXG = 20, TH_GROUP = 22;
 const TH_SEG = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter("th", { granularity: "word" }) : null;
 const TH_RE = /[\u0E00-\u0E7F]/;
@@ -1564,8 +1619,8 @@ thFix(document.body);
 /* ---------- ปรับขนาดตัวอักษรอัตโนมัติ: ข้อความสั้นที่ยาวเกินช่อง ย่อให้อยู่บรรทัดเดียว (ไม่ให้คำตกบรรทัด) ---------- */
 const FIT_SEL = [".todo th", ".fit", ".ec-h b", ".tgrp-h b", ".item-h .t", ".ev .nm", ".pbanner .h1", ".shead .h1", ".tile b",
   ".kpi small", ".ich-h b", ".hbr .hl", ".lvs span:first-child", ".ddm b", ".qrc b", ".st-row b", ".is-k small", ".group-h", ".blk-h", ".mhead .ttl", ".gen dt", ".slip b",
-  ".pr-item h2", ".pr-sec h2", ".hcard h2", ".pr-cover h1 em", ".fbt", ".rp-cover h1", ".yr-new b", ".fbhome b", ".fu-add b"].join(",");
-const FIT_HEAD = ".hcard h2,.pbanner .h1,.shead .h1,.mhead .ttl,.pr-item h2,.pr-sec h2,.pr-cover h1 em,.rp-cover h1";
+  ".pr-item h2", ".pr-sec h2", ".hcard h2", ".wb-card b", ".wb-card span", ".wb-g span", ".wb-h", ".pr-cover h1 em", ".fbt", ".rp-cover h1", ".yr-new b", ".fbhome b", ".fu-add b"].join(",");
+const FIT_HEAD = ".wb-h,.hcard h2,.pbanner .h1,.shead .h1,.mhead .ttl,.pr-item h2,.pr-sec h2,.pr-cover h1 em,.rp-cover h1";
 function fitOne(el, min) {
   el.style.fontSize = ""; el.classList.remove("wrapb"); el.classList.add("nw");
   const w = el.clientWidth, sw = el.scrollWidth;
@@ -1854,6 +1909,8 @@ function renderHome() {
   if (state.role === "pending") h += `<div class="card empty-note" style="margin-top:22px">บัญชี <b>${esc(userLabel(state.user.email))}</b> ยังไม่ได้รับสิทธิ์ หรือถูกปิดบัญชีแล้ว กรุณาติดต่อผู้ดูแลระบบ</div>`;
   h += fbHomePanel();
   if (isStaff()) h += renderTodo();
+  if (isViewer() && WEL) h = welcomeHTML(false) + h;
+  if (isViewer() && WEL) setTimeout(wbQR, 0);
   $("#app").innerHTML = h;
   bindFbHome();
 
@@ -3867,6 +3924,52 @@ function presPreText() {
   return p.done >= p.total ? `✓ ภาพพร้อม ${p.total} ภาพ` : `กำลังเตรียมภาพ ${p.done}/${p.total}`;
 }
 
+/* =====================================================================
+   ป้ายยินดีต้อนรับคณะนิเทศ (หน้าแรกของกรรมการ + สไลด์แรกของมุมนำเสนอ)
+   แก้ข้อความได้ใน config.js: welcome: { name: "...", ... }  ปิดป้าย: welcome: false
+   ===================================================================== */
+const WEL = C.welcome === false ? null : Object.assign({
+  title: "ยินดีต้อนรับ",
+  group: "คณะผู้นิเทศ ติดตาม ตรวจสอบ ประเมินผล",
+  name: "นายพรรษพล ดีดพิณ",
+  role: "ศึกษานิเทศก์",
+  org: "สำนักงานเขตพื้นที่การศึกษาประถมศึกษาสิงห์บุรี",
+  detail: ["ในโอกาสติดตาม ตรวจสอบ ประเมินผลและนิเทศการศึกษา การบริหาร 4 ด้าน", "และการนำนโยบายทางการศึกษาสู่การปฏิบัติ ครั้งที่ 1 ประจำปีงบประมาณ พ.ศ. 2570"],
+  date: "วันพุธที่ 23 ธันวาคม 2569",
+  time: "เวลา 08.30 – 11.30 น.",
+  from: "ผู้บริหาร คณะครู บุคลากร และนักเรียน" + (C.schoolName || "")
+}, C.welcome || {});
+// วาด QR Code ของเว็บนี้ลงในป้าย (ใช้ตัวสร้างเดียวกับหน้า QR Code)
+async function wbQR() {
+  const boxes = Array.from(document.querySelectorAll(".wb-qrbox")).filter(b => !b.childElementCount);
+  if (!boxes.length) return;
+  try {
+    if (!window.QRCode) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");
+    const url = WEL.qrUrl || (location.origin + location.pathname);
+    boxes.forEach(b => { if (!b.childElementCount) new window.QRCode(b, { text: url, width: 220, height: 220, colorDark: "#2a0410", colorLight: "#ffffff", correctLevel: window.QRCode.CorrectLevel.M }); });
+  } catch (e) { boxes.forEach(b => { const q = b.closest(".wb-qr"); if (q) q.hidden = true; }); }
+}
+function welcomeHTML(slide) {
+  if (!WEL) return "";
+  const det = [].concat(WEL.detail || []);
+  return `<section class="wb ${slide ? "wb-slide" : ""}" aria-label="ป้ายยินดีต้อนรับ">
+    <i class="wb-c tl"></i><i class="wb-c tr"></i><i class="wb-c bl"></i><i class="wb-c br"></i>
+    <div class="wb-top"><span><b class="dot"></b>SMART SCHOOL · DIGITAL EVIDENCE</span><i></i><span>ปีงบประมาณ ${esc(state.year)} · ครั้งที่ 1</span></div>
+    <div class="wb-main">
+      <div class="wb-emb"><i class="r1"></i><i class="r2"></i>${C.logoUrl ? `<span class="disk"><img src="${esc(C.logoUrl)}" alt="ตรา${esc(C.schoolName || "")}"></span>` : ""}</div>
+      <div class="wb-txt">
+        <div class="wb-pill">${esc(C.schoolName || "")} · ${esc(C.areaName || "")}</div>
+        <h2 class="wb-h">${esc(WEL.title)}</h2>
+        <div class="wb-g"><i></i><span>${esc(WEL.group)}</span></div>
+        <div class="wb-row"><div class="wb-card"><i class="k1"></i><i class="k2"></i><b>${esc(WEL.name)}</b><span>${esc(WEL.role)}</span><span>${esc(WEL.org)}</span></div>
+          ${WEL.qr === false ? "" : `<div class="wb-qr"><span class="wb-qrbox" role="img" aria-label="QR Code เว็บนำเสนอหลักฐาน"></span><small>สแกนดูหลักฐาน<br>ออนไลน์</small></div>`}</div>
+        ${det.length ? `<p class="wb-d">${det.map(esc).join("<br>")}</p>` : ""}
+      </div>
+    </div>
+    <div class="wb-bot"><span class="wb-date">${ICON.cal}${esc(WEL.date)}</span><span class="wb-time">${esc(WEL.time)}</span><span class="wb-from">${esc(WEL.from)}</span></div>
+  </section>`;
+}
+
 function parseRoute() {
   const p = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (p[0] === "s" && SECTIONS.some(s => s.id === p[1])) return { page: "sec", sec: p[1], ev: p[2] === "e" ? p[3] : null };
@@ -3916,7 +4019,7 @@ window.addEventListener("popstate", route);
    ===================================================================== */
 const PRES = { open: false, slides: [], i: 0, timer: 0, auto: false, only: false, el: null, vk: {} };
 function presSlides() {
-  const sl = [{ t: "cover" }];
+  const sl = WEL ? [{ t: "welcome" }, { t: "cover" }] : [{ t: "cover" }];
   SECTIONS.forEach(sec => {
     sl.push({ t: "sec", sec });
     sec.items.forEach(it => it.ids.forEach(id => { if (!PRES.only || files(id).length || links(id).length) sl.push({ t: "ev", id, sec }); }));
@@ -4000,11 +4103,13 @@ function presImgs(id) { const up = files(id).filter(f => f.kind === "image"); re
 function presDraw() {
   const el = PRES.el; if (!el) return;
   const S = PRES.slides[PRES.i], n = PRES.slides.length;
-  const secId = S.t === "cover" ? "s1" : S.sec.id;
+  const isCov = S.t === "cover" || S.t === "welcome";
+  const secId = isCov ? "s1" : S.sec.id;
   const pnote = S.t === "ev" && realStaff() ? ((state.track[S.id] || {}).pnote || "") : "";
   el.setAttribute("style", accStyle(secId));
   let body = "";
-  if (S.t === "cover") {
+  if (S.t === "welcome") { body = `<div class="pr-slide pr-wel">${welcomeHTML(true)}</div>`; setTimeout(wbQR, 0); }
+  else if (S.t === "cover") {
     const nF = Object.keys(EV).reduce((a, id) => a + files(id).length + links(id).length, 0);
     body = `<div class="pr-slide pr-cover">${C.logoUrl ? `<img src="${esc(C.logoUrl)}" alt="">` : ""}
       <div class="k">การนิเทศ ติดตาม ตรวจสอบ ประเมินผล · ปีงบประมาณ ${esc(state.year)}</div>
@@ -4034,9 +4139,9 @@ function presDraw() {
         ${pdfs.length || ls.length ? `<div class="pr-docs">${imgs.length ? `<button data-pv="img" class="${presView(id, imgs, pdfs, ls) === "img" ? "on" : ""}">🖼 รูปภาพ ${imgs.length} รูป</button>` : ""}${pdfs.map(f => `<button data-pv="p:${f.id}" class="${presView(id, imgs, pdfs, ls) === "p:" + f.id ? "on" : ""}">📄 ${esc(f.name)}</button>`).join("")}${ls.map((l, i) => `<button data-pv="l:${i}" class="${presView(id, imgs, pdfs, ls) === "l:" + i ? "on" : ""}">${isFolderUrl(l.url) ? "📁" : /YouTube/.test(linkKind(l.url)) ? "▶" : "🔗"} ${esc(l.title || l.url)}</button>`).join("")}<button data-pfull title="เปิดเต็มจอ">⛶</button></div>` : ""}
       </div></div>`;
   }
-  const jumps = SECTIONS.map(sec => { const k = PRES.slides.findIndex(x => x.t === "sec" && x.sec.id === sec.id); const on = S.t !== "cover" && S.sec.id === sec.id;
+  const jumps = SECTIONS.map(sec => { const k = PRES.slides.findIndex(x => x.t === "sec" && x.sec.id === sec.id); const on = !isCov && S.sec.id === sec.id;
     return `<button data-jump="${k}" class="${on ? "on" : ""}">${esc(presShort[sec.id] || sec.short)}</button>`; }).join("");
-  el.innerHTML = `<div class="pr-top">${C.logoUrl ? `<img src="${esc(C.logoUrl)}" alt="">` : ""}<div class="t"><b>${esc(C.schoolName || "")}</b><small>มุมนำเสนอ · ${S.t === "cover" ? "หน้าปก" : esc(NAVN[S.sec.id] || S.sec.short)}</small></div>
+  el.innerHTML = `<div class="pr-top">${C.logoUrl ? `<img src="${esc(C.logoUrl)}" alt="">` : ""}<div class="t"><b>${esc(C.schoolName || "")}</b><small>มุมนำเสนอ · ${S.t === "welcome" ? "ยินดีต้อนรับ" : S.t === "cover" ? "หน้าปก" : esc(NAVN[S.sec.id] || S.sec.short)}</small></div>
       <div class="pr-jump">${jumps}</div><div class="pr-clock" id="prClock" title="กดเพื่อเริ่มจับเวลาใหม่">${presClockText()}</div><button class="pr-x" id="prX" title="ปิด (Esc)">×</button></div>
     <div class="pr-stage">${body}${pnote ? `<div class="pr-note ${PRES.notes ? "" : "off"}"><b>📝 โน้ตผู้นำเสนอ</b><div>${esc(pnote)}</div></div>` : ""}<button class="pr-nav l" id="prL" aria-label="ก่อนหน้า">‹</button><button class="pr-nav r" id="prR" aria-label="ถัดไป">›</button></div>
     <div class="pr-bot"><button id="prPrev">‹ ก่อนหน้า</button><div class="pr-prog"><i style="width:${((PRES.i + 1) / n * 100).toFixed(1)}%"></i></div><span class="pr-cnt">${PRES.i + 1} / ${n}</span>
