@@ -648,7 +648,8 @@
   .pr-big .ph b{display:block;font-size:48px;color:rgba(255,255,255,.25);line-height:1}
   .pr-doc{position:relative;aspect-ratio:16/10;background:#fff;overflow:auto;max-height:none}
   .pr-doc iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-  .pr-doc>img{width:100%;height:100%;object-fit:contain;background:#0b0205}
+  .pr-doc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0205;cursor:zoom-in}
+  .pr-big,.pr-doc{min-height:0}.pr-big>img{position:absolute;inset:0}
   .pr-doc.dfb{max-height:none;background:#f6f3f2}
   .pr-doc-o{position:absolute;right:10px;bottom:10px;background:rgba(30,5,10,.82);color:#fff;font:600 12.5px/1 inherit;padding:8px 11px;border-radius:9px;text-decoration:none}
   .pr-docs button.on{background:#ffd46e;color:#3d0710;border-color:#ffd46e}
@@ -4159,7 +4160,7 @@ async function presDocFill(S, vk, fs, ls) {
   const l = ls[+vk.slice(2)]; if (!l) return;
   const t = l.title || "เอกสาร";
   if (isFolderUrl(l.url) && DRV.ok !== false) { box.classList.add("dfb"); return folderBrowse(box, "pres|" + l.url, driveId(l.url), t); }
-  if (linkKind(l.url) === "รูปภาพ") { box.innerHTML = `<img src="${esc(l.url)}" alt="">`; return; }
+  if (linkKind(l.url) === "รูปภาพ") { box.innerHTML = `<img src="${esc(l.url)}" alt="">`; box.firstChild.onclick = () => openLightbox([{ kind: "image", name: t, thumb: l.url, url: l.url }], 0); return; }
   const emb = embedUrl(l.url);
   box.innerHTML = `<iframe src="${esc(emb || l.url)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(t)}"></iframe>
     ${emb ? "" : `<a class="pr-doc-o" href="${esc(l.url)}" target="_blank" rel="noopener">ถ้าหน้าว่าง กดเปิดต้นฉบับ ↗</a>`}`;
